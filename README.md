@@ -14,7 +14,7 @@ Hospital care teams can only phone a limited number of patients after discharge,
 ## The answer in 30 seconds
 - **11.4%** of 99,343 hospital stays ended in a return within 30 days (11,314 readmissions).
 - **Risk is concentrated.** Patients with 4+ prior inpatient stays return 31.4% of the time overall (24.7% in ages 80+ and 30.1% in 70–79 up to 40.4% in under-40), versus 8.6% with none (5.7% in under-40 up to 9.8% in 70–79 and 10.5% in 80+).
-- **Calling the highest-risk patients first is worth about $3.26M** in avoided readmission costs (an estimate; see assumptions below).
+- **Calling the highest-risk patients first is worth about $3.26M** in projected net savings across 99,343 eligible discharges (an estimate; see assumptions below).
 
 ## What I recommend
 Call patients with a predicted risk of 11.5% or higher first, starting with those who have multiple prior stays. This catches 17.0 readmissions per 100 calls.
