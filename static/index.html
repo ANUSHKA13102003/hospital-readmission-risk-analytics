@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Readmission Risk — Healthcare Analytics</title>
+  <meta name="description" content="Hospital readmission healthcare analytics: Which discharged patients will return within 30 days, and what is calling them first worth?" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
+  <script src="/static/script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <!-- Section A: Header & 3 KPI Cards -->
+    <header class="hero-section" aria-label="Dashboard Overview">
+      <div class="hero-copy">
+        <span class="eyebrow-pill">Healthcare Analytics · UCI 130-US Hospitals Cohort</span>
+        <h1 class="hero-title">Hospital Readmission Risk Analytics</h1>
+        <p class="hero-subtitle">Which discharged patients will return within 30 days, and what is calling them first worth?</p>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <p class="kpi-label">30-Day Readmission Rate</p>
+          <p class="kpi-value" id="kpi-rate">—</p>
+          <p class="kpi-note" id="kpi-rate-note">Loading cohort summary…</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Encounters Analysed</p>
+          <p class="kpi-value" id="kpi-encounters">—</p>
+          <p class="kpi-note" id="kpi-encounters-note">Excluding hospice &amp; expired stays</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Estimated Avoidable Cost (Assumption)</p>
+          <p class="kpi-value" id="kpi-savings">—</p>
+          <p class="kpi-note" id="kpi-savings-note">Assumption-based net savings at optimal cutoff</p>
+        </article>
+      </div>
+    </header>
+
+    <!-- Section B: Where Risk Concentrates -->
+    <section class="surface-card" aria-labelledby="heatmap-heading">
+      <div class="heatmap-header">
+        <div>
+          <h2 class="section-heading" id="heatmap-heading">Where risk concentrates</h2>
+          <p class="section-lead">30-day readmission rate (%) across patient age bands and prior inpatient visits in the past 12 months. Click any cell to score that cohort below.</p>
+        </div>
+        <div class="filter-control">
+          <label class="control-label" for="diagnosis-filter">Primary diagnosis group</label>
+          <select class="select-input" id="diagnosis-filter"></select>
+        </div>
+      </div>
+
+      <div class="heatmap-scroll">
+        <div class="heatmap-matrix" id="heatmap-matrix" role="grid" aria-label="30-day readmission rate by age band and prior inpatient stays"></div>
+      </div>
+
+      <div class="heatmap-caption-bar">
+        <p class="heatmap-footnote" id="heatmap-footnote">Baseline 30-day readmission rate: —</p>
+        <span class="heatmap-detail-pill" id="heatmap-hover-detail">Hover or click a cell to inspect cohort volume</span>
+      </div>
+    </section>
+
+    <!-- Section C: Try It (Simulator + Impact Calculator) -->
+    <section class="try-section" aria-labelledby="try-heading">
+      <div>
+        <h2 class="section-heading" id="try-heading">Try it: Patient Risk Simulator &amp; Outreach Impact Calculator</h2>
+        <p class="section-lead">Score an individual discharge on the left, or test adjustable hospital cost and nurse call capacity assumptions on the right.</p>
+      </div>
+
+      <div class="try-grid">
+        <!-- Left: Discharge Risk Simulator -->
+        <div class="tool-card">
+          <div>
+            <h3 class="card-title">Discharge Risk Simulator</h3>
+            <div class="preset-row" id="preset-buttons" role="group" aria-label="Example patient presets"></div>
+          </div>
+
+          <form id="simulator-form" class="form-grid" novalidate>
+            <div class="field-group">
+              <label class="control-label" for="sim-age">Age band</label>
+              <select class="select-input" id="sim-age" name="age_band"></select>
+            </div>
+            <div class="field-group">
+              <label class="control-label" for="sim-discharge">Discharge setting</label>
+              <select class="select-input" id="sim-discharge" name="discharge_group"></select>
+            </div>
+            <div class="field-group">
+              <label class="control-label" for="sim-diag">Primary diagnosis</label>
+              <select class="select-input" id="sim-diag" name="diag_1_group"></select>
+            </div>
+            <div class="field-group">
+              <label class="control-label" for="sim-adm">Admission type</label>
+              <select class="select-input" id="sim-adm" name="admission_type_group"></select>
+            </div>
+            <div class="field-group">
+              <label class="control-label" for="sim-inpatient">Prior inpatient visits (12m)</label>
+              <input class="number-input" type="number" id="sim-inpatient" name="number_inpatient" min="0" max="25" step="1" value="1" />
+            </div>
+            <div class="field-group">
+              <label class="control-label" for="sim-los">Length of stay (days)</label>
+              <input class="number-input" type="number" id="sim-los" name="time_in_hospital" min="1" max="14" step="1" value="6" />
+            </div>
+            <div class="field-group">
+              <label class="control-label" for="sim-diagnoses">Total diagnoses coded</label>
+              <input class="number-input" type="number" id="sim-diagnoses" name="number_diagnoses" min="1" max="16" step="1" value="9" />
+            </div>
+            <div class="field-group">
+              <label class="control-label" for="sim-meds">Distinct medications</label>
+              <input class="number-input" type="number" id="sim-meds" name="num_medications" min="1" max="85" step="1" value="19" />
+            </div>
+          </form>
+
+          <button type="button" class="primary-btn" id="predict-btn">Estimate 30-Day Readmission Risk</button>
+
+          <div class="prediction-panel" aria-live="polite">
+            <div class="prediction-top">
+              <div>
+                <p class="prediction-eyebrow">Predicted 30-Day Risk</p>
+                <p class="prediction-score" id="pred-score">—</p>
+              </div>
+              <span class="tier-badge" id="pred-tier">Calculating…</span>
+            </div>
+            <p class="action-guidance" id="pred-guidance"></p>
+            <p class="drivers-heading">Top 3 risk drivers (plain English):</p>
+            <ol class="drivers-list" id="pred-drivers"></ol>
+          </div>
+        </div>
+
+        <!-- Right: Outreach Impact Calculator -->
+        <div class="tool-card">
+          <div>
+            <h3 class="card-title">Outreach Impact Calculator (Assumption-Based)</h3>
+            <p class="card-subtitle">All financial inputs below are adjustable planning assumptions—never clinical or accounting facts.</p>
+          </div>
+
+          <div class="sliders-stack">
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label class="slider-label" for="calc-readm-cost">Cost of a 30-day readmission (assumption)</label>
+                <span class="slider-val" id="val-readm-cost">$15,000</span>
+              </div>
+              <input class="range-slider" type="range" id="calc-readm-cost" min="5000" max="30000" step="500" value="15000" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label class="slider-label" for="calc-call-cost">Cost of a nurse follow-up call bundle (assumption)</label>
+                <span class="slider-val" id="val-call-cost">$225</span>
+              </div>
+              <input class="range-slider" type="range" id="calc-call-cost" min="25" max="500" step="25" value="225" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label class="slider-label" for="calc-prevent-pct">Preventable share when called (assumption)</label>
+                <span class="slider-val" id="val-prevent-pct">12%</span>
+              </div>
+              <input class="range-slider" type="range" id="calc-prevent-pct" min="5" max="30" step="1" value="12" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label class="slider-label" for="calc-capacity-pct">Nurse call capacity (% highest-risk discharges called)</label>
+                <span class="slider-val" id="val-capacity-pct">32%</span>
+              </div>
+              <input class="range-slider" type="range" id="calc-capacity-pct" min="5" max="100" step="1" value="32" />
+            </div>
+          </div>
+
+          <div class="impact-summary-box" aria-live="polite">
+            <div class="impact-metrics-row">
+              <div>
+                <p class="impact-stat-label">Readmissions Caught</p>
+                <p class="impact-stat-value" id="calc-caught">—</p>
+                <p class="impact-stat-sub" id="calc-caught-sub">—</p>
+              </div>
+              <div>
+                <p class="impact-stat-label">Net Cost Saved (Assumption)</p>
+                <p class="impact-stat-value" id="calc-net-savings">—</p>
+                <p class="impact-stat-sub" id="calc-net-sub">—</p>
+              </div>
+            </div>
+            <p class="impact-footnote" id="calc-footnote"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section D: Compact Model Card Block -->
+    <section class="surface-card" aria-labelledby="model-card-heading">
+      <div>
+        <h2 class="section-heading" id="model-card-heading">Model Card — <span id="mc-model-name">HistGradientBoostingClassifier</span></h2>
+        <p class="section-lead" id="mc-rationale">Loading model selection details…</p>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-tile">
+          <p class="metric-tile-label">ROC-AUC</p>
+          <p class="metric-tile-score" id="mc-roc">—</p>
+          <p class="metric-tile-detail" id="mc-roc-sub">Held-out patient split</p>
+        </div>
+        <div class="metric-tile">
+          <p class="metric-tile-label">PR-AUC</p>
+          <p class="metric-tile-score" id="mc-pr">—</p>
+          <p class="metric-tile-detail" id="mc-pr-sub">Precision-recall area</p>
+        </div>
+        <div class="metric-tile">
+          <p class="metric-tile-label">Top-20% Precision</p>
+          <p class="metric-tile-score" id="mc-top20">—</p>
+          <p class="metric-tile-detail" id="mc-top20-sub">Highest-risk quintile</p>
+        </div>
+        <div class="metric-tile">
+          <p class="metric-tile-label">Optimal Call Yield</p>
+          <p class="metric-tile-score" id="mc-yield">—</p>
+          <p class="metric-tile-detail" id="mc-yield-sub">Readmissions per 100 calls</p>
+        </div>
+      </div>
+
+      <div class="model-body-grid">
+        <div class="subpanel">
+          <h3 class="subpanel-title">Reliability / Calibration (10 Test Deciles)</h3>
+          <div class="chart-wrap">
+            <canvas id="calibration-canvas" aria-label="Calibration plot comparing predicted vs observed 30-day readmission rates"></canvas>
+          </div>
+          <p class="subpanel-caption" id="mc-brier-note">Predicted deciles vs. observed 30-day readmission rates.</p>
+        </div>
+
+        <div class="subpanel">
+          <h3 class="subpanel-title">Performance by Age Band &amp; Gender (Held-Out Test Set)</h3>
+          <div class="table-scroll">
+            <table class="fairness-table">
+              <thead>
+                <tr>
+                  <th scope="col">Group</th>
+                  <th scope="col">n</th>
+                  <th scope="col">Obs.</th>
+                  <th scope="col">Pred.</th>
+                  <th scope="col">ROC-AUC</th>
+                  <th scope="col">Top-20% Prec.</th>
+                </tr>
+              </thead>
+              <tbody id="fairness-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="limitations-block">
+        <h3 class="limitations-title">Limitations</h3>
+        <ul class="limitations-list" id="mc-limitations"></ul>
+      </div>
+    </section>
+
+    <!-- Section E: Footer -->
+    <footer class="site-footer">
+      <p class="footer-disclaimer">Educational project on public 1999-2008 data. Not for clinical use.</p>
+      <p class="footer-source">Source: <a href="https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008" target="_blank" rel="noopener noreferrer">UCI Diabetes 130-US Hospitals (CC BY 4.0)</a></p>
+    </footer>
+  </main>
+</body>
+</html>
