@@ -20,6 +20,8 @@ Hospital care teams can only phone a limited number of patients after discharge,
 Call patients with a predicted risk of 11.5% or higher first, starting with those who have multiple prior stays. This catches 17.0 readmissions per 100 calls.
 
 ## How I did it
+**Flow:** UCI data → DuckDB SQL → scikit-learn model → FastAPI → interactive dashboard
+
 1. **Cleaned** 101,766 stays: removed 2,423 hospice/expired discharges (2.4%), treated "?" as missing, leaving 99,343.
 2. **Analysed** readmission rates in SQL by age, prior stays, diagnosis and discharge type ([analysis.ipynb](analysis.ipynb)).
 3. **Modelled** risk with logistic regression and gradient boosting, using only information known at discharge.
@@ -32,6 +34,12 @@ Call patients with a predicted risk of 11.5% or higher first, starting with thos
 - Checked performance across age and gender groups: ROC-AUC is consistent by gender (0.6676 female, 0.6612 male) and ranges from 0.6247 (80+) to 0.7689 (under 40) across age bands, with mean predicted risk within 0.6 points of observed rates in every group.
 - Calibration plot in the notebook.
 
+## Challenges and how I handled them
+- **Same patient, many stays.** A random split would leak patients across train and test, so I split by patient ID.
+- **Only about 1 in 9 stays is a readmission.** Accuracy looks great by predicting "no" for everyone, so I judged the model on PR-AUC and on how many readmissions the top 20% captures.
+- **Moderate predictive power.** I framed the model as a ranking tool for prioritising calls, not a diagnosis, and reported accuracy by age and gender.
+- **Unknown real costs.** I made the cost assumptions adjustable and labelled every savings figure as an estimate.
+
 ## Assumptions (adjustable in the dashboard)
 $15,000 per readmission, $225 per call, 12% preventable readmission share when called (expected share of true 30-day readmissions prevented among reached patients, or $1,800 expected avoided cost per true readmission reached). These are assumptions, not hospital facts.
 
@@ -41,6 +49,6 @@ UCI Diabetes 130-US Hospitals (1999-2008), licensed under a Creative Commons Att
 ## Run locally
     pip install -r requirements.txt
     uvicorn app:app --reload
-Open `analysis.ipynb` to see the full analysis.
+Open http://127.0.0.1:8000 for the dashboard, `/docs` for the interactive API docs, and `analysis.ipynb` for the full analysis.
 
 Built by Anushka · [LinkedIn](https://www.linkedin.com/in/anushka-data-analyst)
