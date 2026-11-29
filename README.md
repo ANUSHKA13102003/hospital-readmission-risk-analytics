@@ -1,40 +1,46 @@
-# Hospital Readmission Risk — Healthcare Analytics
+# Hospital Readmission Risk Analytics
 
-**Which discharged patients will return within 30 days, and what is calling them first worth?**  
-**Live App:** https://readmission-risk-analytics.onrender.com *(first load may take ~30 seconds due to free-tier cold start)*
+**Which discharged diabetic patients will return within 30 days, and what is calling them first worth?**
 
-Built with: Python, SQL (DuckDB), scikit-learn, FastAPI, Chart.js
+**[Open the live dashboard](https://readmission-risk-analytics.onrender.com)** · Python · SQL (DuckDB) · scikit-learn · FastAPI · Chart.js
 
-![Hospital Readmission Risk Analytics Demo](static/demo.gif)
+![Dashboard demo](static/demo.gif)
 
-## What I Found
-- **Where risk concentrates:** Across **99,343** eligible US hospital discharges (**69,990** unique patients; **2,423** hospice/expired stays excluded), **11.39%** (**11,314**) return within 30 days—escalating **3.65x** from **8.59%** with zero prior inpatient stays (12m) to **31.36%** with 4+ prior stays, and reaching **20.85%** after rehab/inpatient facility transfers vs. **9.30%** for routine home discharges.
-- **Validation-selected discharge model:** On a 3-way patient-grouped split (`64%` train / `16%` validation / `20%` untouched test, **0** overlapping patients), `HistGradientBoostingClassifier` beat Logistic Regression on validation PR-AUC (**0.2242** vs. **0.2116**, **+0.0126 >= 0.01** selection rule) and achieved **0.6644 ROC-AUC**, **0.2183 PR-AUC**, and **21.21% precision** in the top 20% of risk on untouched test patients (capturing **37.9%** of all 30-day readmissions).
-- **Value of calling first (assumption-based):** Under adjustable planning assumptions (**\$15,000** readmission cost, **\$225** nurse follow-up call bundle cost, **12%** preventable share), calling discharges at predicted risk **>= 11.5%** (**40.2%** of stays) catches **17.0 readmissions per 100 calls** and yields an estimated **\$3,258,799** in cohort net savings (**\$649,575** on the 20% test set) vs. **\$162,545** at a textbook `0.50` cutoff.
+*Free hosting: the first load can take about 30 seconds.*
 
-## Why It Matters
-Ranking discharges by calibrated 30-day return risk lets nurse care-management teams focus scarce 48-hour follow-up calls on the post-acute transfers and repeat-inpatient patients where outreach generates positive net savings instead of calling too few patients at `0.50` or everyone indiscriminately.
+## Business problem
+Hospital care teams can only phone a limited number of patients after discharge, yet some of those patients end up back in hospital within 30 days, which is costly and avoidable. The decision: who should the team call first? This project ranks discharged patients by risk and estimates what that prioritisation is worth.
 
-## How It Works
-1. **Clean & query with DuckDB (`analysis.ipynb`):** Downloads the UCI archive into `data/raw/` (gitignored), maps `IDS_mapping.csv` codes, treats `"?"` as `NULL`, excludes hospice/expired dispositions (`11, 13, 14, 19, 20, 21`), and slices risk with SQL CTEs, joins, and window functions.
-2. **Select & evaluate without patient leakage:** Splits strictly by `patient_nbr`, selects `HistGradientBoostingClassifier` on validation PR-AUC (`+0.01` rule), and evaluates ROC-AUC, PR-AUC, top-20% precision, decile calibration, and age/gender fairness on untouched test patients.
-3. **Optimize outreach threshold by net savings:** Sweeps probability thresholds on validation data using explicit cost **assumptions** (`$15,000` readmission, `$225` call bundle, `12%` preventable share) and exports `data/summary.json`, `data/metrics.json`, and `data/model.joblib`.
-4. **Serve interactive decision tools (`app.py` + `static/`):** FastAPI loads the precomputed JSON and `joblib` pipeline once at startup to power the diagnosis-filtered heatmap, plain-English risk simulator, and live assumption calculator.
+## The answer in 30 seconds
+- **11.4%** of 99,343 hospital stays ended in a return within 30 days (11,314 readmissions).
+- **Risk is concentrated.** Patients with 4+ prior inpatient stays return 31.4% of the time overall (24.7% in ages 80+ and 30.1% in 70–79 up to 40.4% in under-40), versus 8.6% with none (5.7% in under-40 up to 9.8% in 70–79 and 10.5% in 80+).
+- **Calling the highest-risk patients first is worth about $3.26M** in projected net savings across 99,343 eligible discharges (an estimate; see assumptions below).
 
-## Run Locally
-Requires Python 3.12+.
-```bash
-git clone https://github.com/ANUSHKA13102003/hospital-readmission-risk-analytics.git && cd hospital-readmission-risk-analytics
-pip install -r requirements.txt
-uvicorn app:app --reload
-```
+## What I recommend
+Call patients with a predicted risk of 11.5% or higher first, starting with those who have multiple prior stays. This catches 17.0 readmissions per 100 calls.
 
-## Limitations
-- **Historical window (1999–2008):** Clinical workflows, transitional care incentives, and diagnosis coding (ICD-9) have evolved since data collection.
-- **Diabetic US inpatient scope:** Covers 1-to-14-day diabetic encounters across 130 US hospitals only; does not generalize to non-diabetic, pediatric, or international stays.
-- **Unobserved factors & assumption-based economics:** Lacks outpatient pharmacy fill adherence and social determinants; all cost and preventable-share figures are **adjustable assumptions**, not clinical or accounting facts. Educational only—not for clinical use.
+## How I did it
+1. **Cleaned** 101,766 stays: removed 2,423 hospice/expired discharges (2.4%), treated "?" as missing, leaving 99,343.
+2. **Analysed** readmission rates in SQL by age, prior stays, diagnosis and discharge type ([analysis.ipynb](analysis.ipynb)).
+3. **Modelled** risk with logistic regression and gradient boosting, using only information known at discharge.
+4. **Chose the call cutoff by net cost saved**, not a default 0.5.
+5. **Built** an interactive dashboard (designed in Figma) with a risk simulator and savings calculator.
 
-## Data Credit & License
-- **Source:** Clore, J., Cios, K., DeShazo, J., & Strack, B. (2014). *Diabetes 130-US Hospitals for Years 1999-2008* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5230J.
-- **Original Study:** Beata Strack, Jonathan P. DeShazo, Chris Gennings, Juan L. Olmo, Sebastian Ventura, Krzysztof J. Cios, and John N. Clore, *"Impact of HbA1c Measurement on Hospital Readmission Rates: Analysis of 70,000 Clinical Database Patient Records,"* BioMed Research International, vol. 2014, Article ID 781670, 11 pages, 2014.
-- **License:** *This dataset is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license.*
+## How I checked my work
+- No patient appears in both training and test data (split by patient, asserted in the notebook).
+- Model result: ROC-AUC 0.6644; the top 20% highest-risk patients contain 37.9% of all readmissions.
+- Checked performance across age and gender groups: ROC-AUC is consistent by gender (0.6676 female, 0.6612 male) and ranges from 0.6247 (80+) to 0.7689 (under 40) across age bands, with mean predicted risk within 0.6 points of observed rates in every group.
+- Calibration plot in the notebook.
+
+## Assumptions (adjustable in the dashboard)
+$15,000 per readmission, $225 per call, 12% preventable readmission share when called (expected share of true 30-day readmissions prevented among reached patients, or $1,800 expected avoided cost per true readmission reached). These are assumptions, not hospital facts.
+
+## Data and limits
+UCI Diabetes 130-US Hospitals (1999-2008), licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license ([UCI page](https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008)). Diabetic inpatients only, US hospitals, older data, assumption-based costs. Educational project, not for clinical use.
+
+## Run locally
+    pip install -r requirements.txt
+    uvicorn app:app --reload
+Open `analysis.ipynb` to see the full analysis.
+
+Built by Anushka · [LinkedIn](https://www.linkedin.com/in/anushka-data-analyst)
