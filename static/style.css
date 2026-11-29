@@ -548,8 +548,12 @@ input[type='range'].range-slider {
   height: 8px;
   border-radius: 999px;
   background: var(--bg-subtle);
-  outline: none;
+  outline-offset: 4px;
   cursor: pointer;
+}
+
+input[type='range'].range-slider:focus-visible {
+  outline: 2px solid var(--bg-accent);
 }
 
 input[type='range'].range-slider::-webkit-slider-thumb {

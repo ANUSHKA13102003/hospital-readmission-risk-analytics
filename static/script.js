@@ -3,6 +3,7 @@
   let metricsData = null;
   let activeState = {};
   let calibrationChart = null;
+  let predSeq = 0;
 
   const fmtInt = (n) => Number(n).toLocaleString('en-US');
   const fmtCurrency = (n) => {
@@ -228,6 +229,7 @@
   }
 
   async function runPrediction() {
+    const reqSeq = ++predSeq;
     const clampInt = (id, min, max, fallback) => {
       const raw = Number.parseInt(document.getElementById(id).value, 10);
       if (Number.isNaN(raw)) return fallback;
@@ -247,29 +249,43 @@
       num_medications: clampInt('sim-meds', 1, 85, 15),
     };
 
-    const resp = await fetch('/api/predict', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    if (!resp.ok) return;
-    const data = await resp.json();
+    try {
+      const resp = await fetch('/api/predict', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!resp.ok) {
+        throw new Error(`HTTP ${resp.status}`);
+      }
+      const data = await resp.json();
+      if (reqSeq !== predSeq) return;
 
-    document.getElementById('pred-score').textContent = `${data.risk_percent.toFixed(1)}%`;
-    const tierEl = document.getElementById('pred-tier');
-    tierEl.textContent = `Action Tier: ${data.action_tier}`;
-    tierEl.className = data.action_tier === 'Standard Discharge' ? 'tier-badge tier-low' : 'tier-badge';
-    document.getElementById('pred-guidance').textContent =
-      `${data.action_detail} (${data.relative_vs_baseline.toFixed(2)}x the ${data.baseline_percent}% hospital baseline).`;
+      document.getElementById('pred-score').textContent = `${data.risk_percent.toFixed(1)}%`;
+      const tierEl = document.getElementById('pred-tier');
+      tierEl.textContent = `Action Tier: ${data.action_tier}`;
+      tierEl.className = data.action_tier === 'Standard Discharge' ? 'tier-badge tier-low' : 'tier-badge';
+      document.getElementById('pred-guidance').textContent =
+        `${data.action_detail} (${data.relative_vs_baseline.toFixed(2)}x the ${data.baseline_percent}% hospital baseline).`;
 
-    const listEl = document.getElementById('pred-drivers');
-    listEl.innerHTML = '';
-    for (const drv of data.top_drivers) {
-      const li = document.createElement('li');
-      const sign = drv.impact_pts > 0 ? '+' : '';
-      const tag = drv.impact_pts > 0 ? 'risk' : 'protective';
-      li.textContent = `${drv.label} (${sign}${drv.impact_pts.toFixed(1)} pts ${tag})`;
-      listEl.appendChild(li);
+      const listEl = document.getElementById('pred-drivers');
+      listEl.innerHTML = '';
+      for (const drv of data.top_drivers) {
+        const li = document.createElement('li');
+        const sign = drv.impact_pts > 0 ? '+' : '';
+        const tag = drv.impact_pts > 0 ? 'risk' : 'protective';
+        li.textContent = `${drv.label} (${sign}${drv.impact_pts.toFixed(1)} pts ${tag})`;
+        listEl.appendChild(li);
+      }
+    } catch (_err) {
+      if (reqSeq !== predSeq) return;
+      document.getElementById('pred-score').textContent = '—';
+      const tierEl = document.getElementById('pred-tier');
+      tierEl.textContent = 'Prediction unavailable';
+      tierEl.className = 'tier-badge tier-low';
+      document.getElementById('pred-guidance').textContent =
+        'Could not score current inputs. Click "Estimate 30-Day Readmission Risk" above to retry.';
+      document.getElementById('pred-drivers').innerHTML = '';
     }
   }
 
@@ -300,7 +316,15 @@
 
       const curve = summaryData.decision_curve;
       const scale = summaryData.kpis.encounters_analyzed / curve.test_encounters;
-      const useExact = !capacityTouched && curve.optimal_policy_exact && !curve.optimal_policy_exact.is_no_call_policy;
+      const isDefaultAssumptions =
+        readmCost === defs.readmission_cost_usd &&
+        callCost === defs.call_cost_usd &&
+        Math.abs(preventShare - defs.preventable_share) < 1e-6;
+      const useExact =
+        !capacityTouched &&
+        isDefaultAssumptions &&
+        curve.optimal_policy_exact &&
+        !curve.optimal_policy_exact.is_no_call_policy;
       const pt = useExact ? curve.optimal_policy_exact : curve.percentiles[capPct - 1];
 
       document.getElementById('val-capacity-pct').textContent = useExact
@@ -475,17 +499,36 @@
   }
 
   async function init() {
-    const [sumRes, metRes] = await Promise.all([fetch('/api/summary'), fetch('/api/metrics')]);
-    summaryData = await sumRes.json();
-    metricsData = await metRes.json();
+    try {
+      const [sumRes, metRes] = await Promise.all([fetch('/api/summary'), fetch('/api/metrics')]);
+      if (!sumRes.ok || !metRes.ok) {
+        throw new Error(`Startup fetch failed (${sumRes.status}/${metRes.status})`);
+      }
+      summaryData = await sumRes.json();
+      metricsData = await metRes.json();
 
-    renderHeaderKpis();
-    populateDiagnosisFilter();
-    renderHeatmap('All Diagnoses');
-    setupSimulator();
-    setupCalculator();
-    renderModelCard();
-    await runPrediction();
+      renderHeaderKpis();
+      populateDiagnosisFilter();
+      renderHeatmap('All Diagnoses');
+      setupSimulator();
+      setupCalculator();
+      renderModelCard();
+      await runPrediction();
+    } catch (_err) {
+      document.getElementById('kpi-rate-note').textContent = 'Failed to load dashboard data.';
+      const tierEl = document.getElementById('pred-tier');
+      tierEl.textContent = 'Load failed — click to retry';
+      tierEl.className = 'tier-badge tier-low';
+      tierEl.style.cursor = 'pointer';
+      tierEl.onclick = () => {
+        tierEl.onclick = null;
+        tierEl.style.cursor = '';
+        tierEl.textContent = 'Retrying…';
+        init();
+      };
+      document.getElementById('mc-rationale').textContent =
+        'Unable to load model metrics. Click "Load failed — click to retry" above or refresh the page.';
+    }
   }
 
   if (document.readyState === 'loading') {

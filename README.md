@@ -8,7 +8,7 @@ Built with: Python, SQL (DuckDB), scikit-learn, FastAPI, Chart.js
 ![Hospital Readmission Risk Analytics Demo](static/demo.gif)
 
 ## What I Found
-- **Where risk concentrates:** Across **99,343** eligible US hospital discharges (**69,990** unique patients; **2,423** hospice/expired stays excluded), **11.39%** (**11,314**) return within 30 days—escalating **3.65x** from **8.30%** with zero prior inpatient stays (12m) to **30.30%** with 4+ prior stays, and reaching **20.85%** after rehab/inpatient facility transfers vs. **9.30%** for routine home discharges.
+- **Where risk concentrates:** Across **99,343** eligible US hospital discharges (**69,990** unique patients; **2,423** hospice/expired stays excluded), **11.39%** (**11,314**) return within 30 days—escalating **3.65x** from **8.59%** with zero prior inpatient stays (12m) to **31.36%** with 4+ prior stays, and reaching **20.85%** after rehab/inpatient facility transfers vs. **9.30%** for routine home discharges.
 - **Validation-selected discharge model:** On a 3-way patient-grouped split (`64%` train / `16%` validation / `20%` untouched test, **0** overlapping patients), `HistGradientBoostingClassifier` beat Logistic Regression on validation PR-AUC (**0.2242** vs. **0.2116**, **+0.0126 >= 0.01** selection rule) and achieved **0.6644 ROC-AUC**, **0.2183 PR-AUC**, and **21.21% precision** in the top 20% of risk on untouched test patients (capturing **37.9%** of all 30-day readmissions).
 - **Value of calling first (assumption-based):** Under adjustable planning assumptions (**\$15,000** readmission cost, **\$225** nurse follow-up call bundle cost, **12%** preventable share), calling discharges at predicted risk **>= 11.5%** (**40.2%** of stays) catches **17.0 readmissions per 100 calls** and yields an estimated **\$3,258,799** in cohort net savings (**\$649,575** on the 20% test set) vs. **\$162,545** at a textbook `0.50` cutoff.
 
@@ -22,6 +22,7 @@ Ranking discharges by calibrated 30-day return risk lets nurse care-management t
 4. **Serve interactive decision tools (`app.py` + `static/`):** FastAPI loads the precomputed JSON and `joblib` pipeline once at startup to power the diagnosis-filtered heatmap, plain-English risk simulator, and live assumption calculator.
 
 ## Run Locally
+Requires Python 3.12+.
 ```bash
 git clone https://github.com/ANUSHKA13102003/hospital-readmission-risk-analytics.git && cd hospital-readmission-risk-analytics
 pip install -r requirements.txt
