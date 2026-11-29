@@ -1,0 +1,14 @@
+# Raw UCI dataset (downloaded inside analysis.ipynb, never committed)
+data/raw/
+
+# Python & Jupyter caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# OS metadata
+.DS_Store
+Thumbs.db
