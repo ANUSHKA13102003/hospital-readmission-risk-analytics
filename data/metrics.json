@@ -1,97 +1,99 @@
 {
   "selected_model": "HistGradientBoostingClassifier",
-  "selection_rule": "Ship HistGradientBoosting only if test PR-AUC beats Logistic Regression by >= 0.01; otherwise ship Logistic Regression.",
-  "selection_rationale": "HistGradientBoosting beat Logistic Regression PR-AUC by +0.0122 (>= 0.0100 rule), so we ship HistGradientBoosting.",
+  "selection_rule": "Ship HistGradientBoosting only if validation PR-AUC beats Logistic Regression by >= 0.01; otherwise ship Logistic Regression.",
+  "selection_rationale": "On patient-grouped validation data, HistGradientBoosting beat Logistic Regression PR-AUC by +0.0126 (>= 0.0100 rule), so we ship HistGradientBoosting.",
   "split": {
-    "strategy": "GroupShuffleSplit by patient_nbr (80% train / 20% test)",
-    "train_encounters": 79541,
+    "strategy": "3-way GroupShuffleSplit by patient_nbr (64% train / 16% validation / 20% untouched test)",
+    "train_encounters": 63807,
+    "val_encounters": 15734,
     "test_encounters": 19802,
-    "train_patients": 55992,
+    "train_patients": 44793,
+    "val_patients": 11199,
     "test_patients": 13998,
     "patient_overlap": 0
   },
   "model_comparison": [
     {
       "model": "Logistic Regression",
-      "roc_auc": 0.6585,
-      "pr_auc": 0.208,
-      "top20_precision": 0.2108
+      "val_roc_auc": 0.6606,
+      "val_pr_auc": 0.2116,
+      "val_top20_precision": 0.2139
     },
     {
       "model": "HistGradientBoosting",
-      "roc_auc": 0.6622,
-      "pr_auc": 0.2201,
-      "top20_precision": 0.2116
+      "val_roc_auc": 0.6703,
+      "val_pr_auc": 0.2242,
+      "val_top20_precision": 0.2196
     }
   ],
   "headline_metrics": {
-    "roc_auc": 0.6622,
-    "pr_auc": 0.2201,
-    "top20_precision": 0.2116,
-    "top20_recall": 0.3782,
-    "top20_threshold": 0.1527,
+    "roc_auc": 0.6644,
+    "pr_auc": 0.2183,
+    "top20_precision": 0.2121,
+    "top20_recall": 0.3791,
+    "top20_threshold": 0.1508,
     "brier_score": 0.095,
     "baseline_rate": 0.1119
   },
   "calibration": [
     {
       "decile": 1,
-      "mean_predicted": 0.0444,
-      "observed_rate": 0.0414,
+      "mean_predicted": 0.0422,
+      "observed_rate": 0.0394,
       "encounters": 1981
     },
     {
       "decile": 2,
-      "mean_predicted": 0.0575,
-      "observed_rate": 0.0606,
+      "mean_predicted": 0.0574,
+      "observed_rate": 0.0611,
       "encounters": 1980
     },
     {
       "decile": 3,
-      "mean_predicted": 0.0676,
-      "observed_rate": 0.0682,
+      "mean_predicted": 0.0684,
+      "observed_rate": 0.0687,
       "encounters": 1980
     },
     {
       "decile": 4,
-      "mean_predicted": 0.0784,
-      "observed_rate": 0.0803,
-      "encounters": 1979
+      "mean_predicted": 0.0793,
+      "observed_rate": 0.0732,
+      "encounters": 1980
     },
     {
       "decile": 5,
-      "mean_predicted": 0.0913,
-      "observed_rate": 0.0834,
-      "encounters": 1981
+      "mean_predicted": 0.0928,
+      "observed_rate": 0.0939,
+      "encounters": 1980
     },
     {
       "decile": 6,
-      "mean_predicted": 0.1058,
-      "observed_rate": 0.1076,
+      "mean_predicted": 0.1078,
+      "observed_rate": 0.1015,
       "encounters": 1980
     },
     {
       "decile": 7,
-      "mean_predicted": 0.1201,
-      "observed_rate": 0.1177,
+      "mean_predicted": 0.1225,
+      "observed_rate": 0.1167,
       "encounters": 1980
     },
     {
       "decile": 8,
-      "mean_predicted": 0.1385,
-      "observed_rate": 0.1369,
+      "mean_predicted": 0.1398,
+      "observed_rate": 0.1404,
       "encounters": 1980
     },
     {
       "decile": 9,
-      "mean_predicted": 0.1714,
-      "observed_rate": 0.1616,
+      "mean_predicted": 0.1687,
+      "observed_rate": 0.1677,
       "encounters": 1980
     },
     {
       "decile": 10,
-      "mean_predicted": 0.2633,
-      "observed_rate": 0.2615,
+      "mean_predicted": 0.2575,
+      "observed_rate": 0.2564,
       "encounters": 1981
     }
   ],
@@ -101,93 +103,94 @@
       "Group": "Under 40",
       "Encounters": 1284,
       "Observed Rate (%)": 11.45,
-      "Mean Predicted (%)": 12.16,
-      "ROC-AUC": 0.7736,
-      "PR-AUC": 0.3879,
-      "Precision >= Top-20% Cutoff (%)": 31.77
+      "Mean Predicted (%)": 11.45,
+      "ROC-AUC": 0.7689,
+      "PR-AUC": 0.3657,
+      "Precision >= Top-20% Cutoff (%)": 32.18
     },
     {
       "Dimension": "Age Band",
       "Group": "40-49",
       "Encounters": 1909,
       "Observed Rate (%)": 10.58,
-      "Mean Predicted (%)": 10.6,
-      "ROC-AUC": 0.6517,
-      "PR-AUC": 0.2022,
-      "Precision >= Top-20% Cutoff (%)": 19.37
+      "Mean Predicted (%)": 10.5,
+      "ROC-AUC": 0.6534,
+      "PR-AUC": 0.2041,
+      "Precision >= Top-20% Cutoff (%)": 19.54
     },
     {
       "Dimension": "Age Band",
       "Group": "50-59",
       "Encounters": 3469,
       "Observed Rate (%)": 10.26,
-      "Mean Predicted (%)": 9.76,
-      "ROC-AUC": 0.7038,
-      "PR-AUC": 0.2411,
-      "Precision >= Top-20% Cutoff (%)": 24.73
+      "Mean Predicted (%)": 9.86,
+      "ROC-AUC": 0.7046,
+      "PR-AUC": 0.2417,
+      "Precision >= Top-20% Cutoff (%)": 24.55
     },
     {
       "Dimension": "Age Band",
       "Group": "60-69",
       "Encounters": 4266,
       "Observed Rate (%)": 10.88,
-      "Mean Predicted (%)": 11.05,
-      "ROC-AUC": 0.6397,
-      "PR-AUC": 0.188,
-      "Precision >= Top-20% Cutoff (%)": 19.68
+      "Mean Predicted (%)": 10.89,
+      "ROC-AUC": 0.6461,
+      "PR-AUC": 0.1861,
+      "Precision >= Top-20% Cutoff (%)": 20.74
     },
     {
       "Dimension": "Age Band",
       "Group": "70-79",
       "Encounters": 5040,
       "Observed Rate (%)": 11.65,
-      "Mean Predicted (%)": 12.06,
-      "ROC-AUC": 0.6419,
-      "PR-AUC": 0.2076,
-      "Precision >= Top-20% Cutoff (%)": 19.38
+      "Mean Predicted (%)": 12.24,
+      "ROC-AUC": 0.6449,
+      "PR-AUC": 0.2086,
+      "Precision >= Top-20% Cutoff (%)": 19.76
     },
     {
       "Dimension": "Age Band",
       "Group": "80+",
       "Encounters": 3834,
       "Observed Rate (%)": 12.0,
-      "Mean Predicted (%)": 12.46,
-      "ROC-AUC": 0.6213,
-      "PR-AUC": 0.1951,
-      "Precision >= Top-20% Cutoff (%)": 19.83
+      "Mean Predicted (%)": 12.5,
+      "ROC-AUC": 0.6247,
+      "PR-AUC": 0.1931,
+      "Precision >= Top-20% Cutoff (%)": 18.79
     },
     {
       "Dimension": "Gender",
       "Group": "Female",
       "Encounters": 10645,
       "Observed Rate (%)": 11.16,
-      "Mean Predicted (%)": 11.65,
-      "ROC-AUC": 0.6684,
-      "PR-AUC": 0.2278,
-      "Precision >= Top-20% Cutoff (%)": 21.35
+      "Mean Predicted (%)": 11.7,
+      "ROC-AUC": 0.6676,
+      "PR-AUC": 0.2228,
+      "Precision >= Top-20% Cutoff (%)": 21.25
     },
     {
       "Dimension": "Gender",
       "Group": "Male",
       "Encounters": 9157,
       "Observed Rate (%)": 11.23,
-      "Mean Predicted (%)": 11.07,
-      "ROC-AUC": 0.6552,
-      "PR-AUC": 0.2114,
-      "Precision >= Top-20% Cutoff (%)": 20.9
+      "Mean Predicted (%)": 10.97,
+      "ROC-AUC": 0.6612,
+      "PR-AUC": 0.2153,
+      "Precision >= Top-20% Cutoff (%)": 21.15
     }
   ],
   "threshold_decision": {
-    "optimal_threshold": 0.125,
-    "call_share": 0.3172,
-    "caught_per_100_calls": 18.4,
-    "recall_at_optimal": 0.5203,
-    "net_savings_test": 662175,
-    "net_savings_full_cohort": 3322010,
-    "default_05_calls_test": 55,
-    "default_05_caught_per_100_calls": 60.0,
-    "default_05_net_savings_test": 47025,
-    "default_05_net_savings_full_cohort": 235916
+    "is_no_call_policy": 0,
+    "optimal_threshold": 0.115,
+    "call_share": 0.40203,
+    "caught_per_100_calls": 17.0,
+    "recall_at_optimal": 0.6119,
+    "net_savings_test": 649575,
+    "net_savings_full_cohort": 3258799,
+    "default_05_calls_test": 40,
+    "default_05_caught_per_100_calls": 57.5,
+    "default_05_net_savings_test": 32400,
+    "default_05_net_savings_full_cohort": 162545
   },
   "limitations": [
     "Historical 1999\u20132008 encounters across 130 US hospitals; care protocols and coding (ICD-9) have evolved.",
