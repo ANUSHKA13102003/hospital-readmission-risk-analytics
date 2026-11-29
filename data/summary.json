@@ -1,0 +1,3423 @@
+{
+  "kpis": {
+    "raw_encounters": 101766,
+    "excluded_encounters": 2423,
+    "encounters_analyzed": 99343,
+    "unique_patients": 69990,
+    "readmissions_30d": 11314,
+    "readmission_rate_30d": 0.113888,
+    "estimated_net_savings_cohort": 3322010,
+    "optimal_threshold": 0.125,
+    "caught_per_100_calls_optimal": 18.4
+  },
+  "assumptions_default": {
+    "readmission_cost_usd": 15000,
+    "call_cost_usd": 225,
+    "preventable_share": 0.12,
+    "optimal_capacity_pct": 32,
+    "label": "Adjustable planning assumptions (not clinical or accounting facts)"
+  },
+  "heatmap": {
+    "age_bands": [
+      "Under 40",
+      "40-49",
+      "50-59",
+      "60-69",
+      "70-79",
+      "80+"
+    ],
+    "inpatient_bins": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4+"
+    ],
+    "diagnosis_groups": [
+      "All Diagnoses",
+      "Diabetes",
+      "Injury",
+      "Other",
+      "Circulatory",
+      "Genitourinary",
+      "Neoplasms",
+      "Digestive",
+      "Respiratory",
+      "Musculoskeletal"
+    ],
+    "cells_by_diagnosis": {
+      "All Diagnoses": [
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "0",
+          "encounters": 4257,
+          "readmissions": 243,
+          "readmission_rate": 0.05708
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "1",
+          "encounters": 928,
+          "readmissions": 127,
+          "readmission_rate": 0.13685
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "2",
+          "encounters": 407,
+          "readmissions": 100,
+          "readmission_rate": 0.2457
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "3",
+          "encounters": 235,
+          "readmissions": 57,
+          "readmission_rate": 0.24255
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "4+",
+          "encounters": 436,
+          "readmissions": 176,
+          "readmission_rate": 0.40367
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "0",
+          "encounters": 6484,
+          "readmissions": 457,
+          "readmission_rate": 0.07048
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "1",
+          "encounters": 1591,
+          "readmissions": 201,
+          "readmission_rate": 0.12634
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "2",
+          "encounters": 663,
+          "readmissions": 119,
+          "readmission_rate": 0.17949
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "3",
+          "encounters": 345,
+          "readmissions": 71,
+          "readmission_rate": 0.2058
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "4+",
+          "encounters": 524,
+          "readmissions": 176,
+          "readmission_rate": 0.33588
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "0",
+          "encounters": 11693,
+          "readmissions": 799,
+          "readmission_rate": 0.06833
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "1",
+          "encounters": 3051,
+          "readmissions": 365,
+          "readmission_rate": 0.11963
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "2",
+          "encounters": 1144,
+          "readmissions": 198,
+          "readmission_rate": 0.17308
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "3",
+          "encounters": 531,
+          "readmissions": 101,
+          "readmission_rate": 0.19021
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "4+",
+          "encounters": 641,
+          "readmissions": 204,
+          "readmission_rate": 0.31825
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "0",
+          "encounters": 14825,
+          "readmissions": 1272,
+          "readmission_rate": 0.0858
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "1",
+          "encounters": 4190,
+          "readmissions": 563,
+          "readmission_rate": 0.13437
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "2",
+          "encounters": 1595,
+          "readmissions": 278,
+          "readmission_rate": 0.17429
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "3",
+          "encounters": 728,
+          "readmissions": 166,
+          "readmission_rate": 0.22802
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "4+",
+          "encounters": 721,
+          "readmissions": 214,
+          "readmission_rate": 0.29681
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "0",
+          "encounters": 16673,
+          "readmissions": 1627,
+          "readmission_rate": 0.09758
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "1",
+          "encounters": 5148,
+          "readmissions": 706,
+          "readmission_rate": 0.13714
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "2",
+          "encounters": 1964,
+          "readmissions": 341,
+          "readmission_rate": 0.17363
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "3",
+          "encounters": 819,
+          "readmissions": 161,
+          "readmission_rate": 0.19658
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "4+",
+          "encounters": 727,
+          "readmissions": 219,
+          "readmission_rate": 0.30124
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "0",
+          "encounters": 12313,
+          "readmissions": 1292,
+          "readmission_rate": 0.10493
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "1",
+          "encounters": 4076,
+          "readmissions": 554,
+          "readmission_rate": 0.13592
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "2",
+          "encounters": 1527,
+          "readmissions": 273,
+          "readmission_rate": 0.17878
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "3",
+          "encounters": 613,
+          "readmissions": 132,
+          "readmission_rate": 0.21533
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "4+",
+          "encounters": 494,
+          "readmissions": 122,
+          "readmission_rate": 0.24696
+        }
+      ],
+      "Diabetes": [
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "0",
+          "encounters": 1387,
+          "readmissions": 76,
+          "readmission_rate": 0.05479
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "1",
+          "encounters": 321,
+          "readmissions": 48,
+          "readmission_rate": 0.14953
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "2",
+          "encounters": 160,
+          "readmissions": 39,
+          "readmission_rate": 0.24375
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "3",
+          "encounters": 105,
+          "readmissions": 28,
+          "readmission_rate": 0.26667
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "4+",
+          "encounters": 219,
+          "readmissions": 93,
+          "readmission_rate": 0.42466
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "0",
+          "encounters": 874,
+          "readmissions": 61,
+          "readmission_rate": 0.06979
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "1",
+          "encounters": 235,
+          "readmissions": 35,
+          "readmission_rate": 0.14894
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "2",
+          "encounters": 118,
+          "readmissions": 30,
+          "readmission_rate": 0.25424
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "3",
+          "encounters": 70,
+          "readmissions": 16,
+          "readmission_rate": 0.22857
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "4+",
+          "encounters": 143,
+          "readmissions": 56,
+          "readmission_rate": 0.39161
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "0",
+          "encounters": 931,
+          "readmissions": 85,
+          "readmission_rate": 0.0913
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "1",
+          "encounters": 261,
+          "readmissions": 39,
+          "readmission_rate": 0.14943
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "2",
+          "encounters": 117,
+          "readmissions": 25,
+          "readmission_rate": 0.21368
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "3",
+          "encounters": 61,
+          "readmissions": 12,
+          "readmission_rate": 0.19672
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "4+",
+          "encounters": 79,
+          "readmissions": 23,
+          "readmission_rate": 0.29114
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "0",
+          "encounters": 896,
+          "readmissions": 87,
+          "readmission_rate": 0.0971
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "1",
+          "encounters": 240,
+          "readmissions": 33,
+          "readmission_rate": 0.1375
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "2",
+          "encounters": 110,
+          "readmissions": 19,
+          "readmission_rate": 0.17273
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "3",
+          "encounters": 53,
+          "readmissions": 11,
+          "readmission_rate": 0.20755
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "4+",
+          "encounters": 55,
+          "readmissions": 14,
+          "readmission_rate": 0.25455
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "0",
+          "encounters": 803,
+          "readmissions": 76,
+          "readmission_rate": 0.09465
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "1",
+          "encounters": 288,
+          "readmissions": 53,
+          "readmission_rate": 0.18403
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "2",
+          "encounters": 131,
+          "readmissions": 35,
+          "readmission_rate": 0.26718
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "3",
+          "encounters": 63,
+          "readmissions": 18,
+          "readmission_rate": 0.28571
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "4+",
+          "encounters": 59,
+          "readmissions": 18,
+          "readmission_rate": 0.30508
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "0",
+          "encounters": 557,
+          "readmissions": 53,
+          "readmission_rate": 0.09515
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "1",
+          "encounters": 194,
+          "readmissions": 28,
+          "readmission_rate": 0.14433
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "2",
+          "encounters": 78,
+          "readmissions": 11,
+          "readmission_rate": 0.14103
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "3",
+          "encounters": 28,
+          "readmissions": 8,
+          "readmission_rate": 0.28571
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "4+",
+          "encounters": 25,
+          "readmissions": 5,
+          "readmission_rate": 0.2
+        }
+      ],
+      "Injury": [
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "0",
+          "encounters": 189,
+          "readmissions": 14,
+          "readmission_rate": 0.07407
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "1",
+          "encounters": 53,
+          "readmissions": 8,
+          "readmission_rate": 0.15094
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "2",
+          "encounters": 20,
+          "readmissions": 4,
+          "readmission_rate": 0.2
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "3",
+          "encounters": 9,
+          "readmissions": 3,
+          "readmission_rate": 0.33333
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "4+",
+          "encounters": 20,
+          "readmissions": 2,
+          "readmission_rate": 0.1
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "0",
+          "encounters": 369,
+          "readmissions": 22,
+          "readmission_rate": 0.05962
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "1",
+          "encounters": 124,
+          "readmissions": 16,
+          "readmission_rate": 0.12903
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "2",
+          "encounters": 54,
+          "readmissions": 6,
+          "readmission_rate": 0.11111
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "3",
+          "encounters": 24,
+          "readmissions": 8,
+          "readmission_rate": 0.33333
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "4+",
+          "encounters": 26,
+          "readmissions": 4,
+          "readmission_rate": 0.15385
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "0",
+          "encounters": 655,
+          "readmissions": 42,
+          "readmission_rate": 0.06412
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "1",
+          "encounters": 245,
+          "readmissions": 26,
+          "readmission_rate": 0.10612
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "2",
+          "encounters": 98,
+          "readmissions": 21,
+          "readmission_rate": 0.21429
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "3",
+          "encounters": 57,
+          "readmissions": 13,
+          "readmission_rate": 0.22807
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "4+",
+          "encounters": 48,
+          "readmissions": 13,
+          "readmission_rate": 0.27083
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "0",
+          "encounters": 913,
+          "readmissions": 98,
+          "readmission_rate": 0.10734
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "1",
+          "encounters": 321,
+          "readmissions": 44,
+          "readmission_rate": 0.13707
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "2",
+          "encounters": 139,
+          "readmissions": 25,
+          "readmission_rate": 0.17986
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "3",
+          "encounters": 62,
+          "readmissions": 16,
+          "readmission_rate": 0.25806
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "4+",
+          "encounters": 74,
+          "readmissions": 19,
+          "readmission_rate": 0.25676
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "0",
+          "encounters": 1098,
+          "readmissions": 122,
+          "readmission_rate": 0.11111
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "1",
+          "encounters": 414,
+          "readmissions": 55,
+          "readmission_rate": 0.13285
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "2",
+          "encounters": 146,
+          "readmissions": 26,
+          "readmission_rate": 0.17808
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "3",
+          "encounters": 61,
+          "readmissions": 8,
+          "readmission_rate": 0.13115
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "4+",
+          "encounters": 37,
+          "readmissions": 17,
+          "readmission_rate": 0.45946
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "0",
+          "encounters": 1135,
+          "readmissions": 149,
+          "readmission_rate": 0.13128
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "1",
+          "encounters": 287,
+          "readmissions": 41,
+          "readmission_rate": 0.14286
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "2",
+          "encounters": 100,
+          "readmissions": 18,
+          "readmission_rate": 0.18
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "3",
+          "encounters": 45,
+          "readmissions": 6,
+          "readmission_rate": 0.13333
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "4+",
+          "encounters": 30,
+          "readmissions": 4,
+          "readmission_rate": 0.13333
+        }
+      ],
+      "Other": [
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "0",
+          "encounters": 1368,
+          "readmissions": 72,
+          "readmission_rate": 0.05263
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "1",
+          "encounters": 288,
+          "readmissions": 39,
+          "readmission_rate": 0.13542
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "2",
+          "encounters": 97,
+          "readmissions": 21,
+          "readmission_rate": 0.21649
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "3",
+          "encounters": 50,
+          "readmissions": 10,
+          "readmission_rate": 0.2
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "4+",
+          "encounters": 83,
+          "readmissions": 28,
+          "readmission_rate": 0.33735
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "0",
+          "encounters": 1356,
+          "readmissions": 91,
+          "readmission_rate": 0.06711
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "1",
+          "encounters": 367,
+          "readmissions": 50,
+          "readmission_rate": 0.13624
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "2",
+          "encounters": 172,
+          "readmissions": 27,
+          "readmission_rate": 0.15698
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "3",
+          "encounters": 82,
+          "readmissions": 17,
+          "readmission_rate": 0.20732
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "4+",
+          "encounters": 132,
+          "readmissions": 41,
+          "readmission_rate": 0.31061
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "0",
+          "encounters": 2019,
+          "readmissions": 138,
+          "readmission_rate": 0.06835
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "1",
+          "encounters": 596,
+          "readmissions": 75,
+          "readmission_rate": 0.12584
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "2",
+          "encounters": 235,
+          "readmissions": 31,
+          "readmission_rate": 0.13191
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "3",
+          "encounters": 111,
+          "readmissions": 25,
+          "readmission_rate": 0.22523
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "4+",
+          "encounters": 133,
+          "readmissions": 45,
+          "readmission_rate": 0.33835
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "0",
+          "encounters": 1959,
+          "readmissions": 165,
+          "readmission_rate": 0.08423
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "1",
+          "encounters": 783,
+          "readmissions": 113,
+          "readmission_rate": 0.14432
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "2",
+          "encounters": 295,
+          "readmissions": 64,
+          "readmission_rate": 0.21695
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "3",
+          "encounters": 150,
+          "readmissions": 40,
+          "readmission_rate": 0.26667
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "4+",
+          "encounters": 163,
+          "readmissions": 49,
+          "readmission_rate": 0.30061
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "0",
+          "encounters": 2305,
+          "readmissions": 230,
+          "readmission_rate": 0.09978
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "1",
+          "encounters": 992,
+          "readmissions": 128,
+          "readmission_rate": 0.12903
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "2",
+          "encounters": 341,
+          "readmissions": 60,
+          "readmission_rate": 0.17595
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "3",
+          "encounters": 166,
+          "readmissions": 29,
+          "readmission_rate": 0.1747
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "4+",
+          "encounters": 133,
+          "readmissions": 37,
+          "readmission_rate": 0.2782
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "0",
+          "encounters": 2090,
+          "readmissions": 221,
+          "readmission_rate": 0.10574
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "1",
+          "encounters": 836,
+          "readmissions": 133,
+          "readmission_rate": 0.15909
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "2",
+          "encounters": 292,
+          "readmissions": 52,
+          "readmission_rate": 0.17808
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "3",
+          "encounters": 130,
+          "readmissions": 33,
+          "readmission_rate": 0.25385
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "4+",
+          "encounters": 89,
+          "readmissions": 20,
+          "readmission_rate": 0.22472
+        }
+      ],
+      "Circulatory": [
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "0",
+          "encounters": 271,
+          "readmissions": 26,
+          "readmission_rate": 0.09594
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "1",
+          "encounters": 60,
+          "readmissions": 8,
+          "readmission_rate": 0.13333
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "2",
+          "encounters": 28,
+          "readmissions": 7,
+          "readmission_rate": 0.25
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "3",
+          "encounters": 16,
+          "readmissions": 1,
+          "readmission_rate": 0.0625
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "4+",
+          "encounters": 22,
+          "readmissions": 12,
+          "readmission_rate": 0.54545
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "0",
+          "encounters": 1295,
+          "readmissions": 115,
+          "readmission_rate": 0.0888
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "1",
+          "encounters": 329,
+          "readmissions": 45,
+          "readmission_rate": 0.13678
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "2",
+          "encounters": 117,
+          "readmissions": 20,
+          "readmission_rate": 0.17094
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "3",
+          "encounters": 59,
+          "readmissions": 12,
+          "readmission_rate": 0.20339
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "4+",
+          "encounters": 71,
+          "readmissions": 21,
+          "readmission_rate": 0.29577
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "0",
+          "encounters": 3603,
+          "readmissions": 284,
+          "readmission_rate": 0.07882
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "1",
+          "encounters": 895,
+          "readmissions": 96,
+          "readmission_rate": 0.10726
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "2",
+          "encounters": 306,
+          "readmissions": 51,
+          "readmission_rate": 0.16667
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "3",
+          "encounters": 121,
+          "readmissions": 17,
+          "readmission_rate": 0.1405
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "4+",
+          "encounters": 140,
+          "readmissions": 41,
+          "readmission_rate": 0.29286
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "0",
+          "encounters": 5189,
+          "readmissions": 487,
+          "readmission_rate": 0.09385
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "1",
+          "encounters": 1359,
+          "readmissions": 191,
+          "readmission_rate": 0.14054
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "2",
+          "encounters": 494,
+          "readmissions": 86,
+          "readmission_rate": 0.17409
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "3",
+          "encounters": 217,
+          "readmissions": 41,
+          "readmission_rate": 0.18894
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "4+",
+          "encounters": 169,
+          "readmissions": 52,
+          "readmission_rate": 0.30769
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "0",
+          "encounters": 6028,
+          "readmissions": 599,
+          "readmission_rate": 0.09937
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "1",
+          "encounters": 1700,
+          "readmissions": 250,
+          "readmission_rate": 0.14706
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "2",
+          "encounters": 661,
+          "readmissions": 107,
+          "readmission_rate": 0.16188
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "3",
+          "encounters": 264,
+          "readmissions": 44,
+          "readmission_rate": 0.16667
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "4+",
+          "encounters": 221,
+          "readmissions": 63,
+          "readmission_rate": 0.28507
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "0",
+          "encounters": 3894,
+          "readmissions": 422,
+          "readmission_rate": 0.10837
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "1",
+          "encounters": 1271,
+          "readmissions": 184,
+          "readmission_rate": 0.14477
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "2",
+          "encounters": 511,
+          "readmissions": 94,
+          "readmission_rate": 0.18395
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "3",
+          "encounters": 215,
+          "readmissions": 51,
+          "readmission_rate": 0.23721
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "4+",
+          "encounters": 155,
+          "readmissions": 42,
+          "readmission_rate": 0.27097
+        }
+      ],
+      "Genitourinary": [
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "0",
+          "encounters": 189,
+          "readmissions": 9,
+          "readmission_rate": 0.04762
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "1",
+          "encounters": 40,
+          "readmissions": 6,
+          "readmission_rate": 0.15
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "2",
+          "encounters": 13,
+          "readmissions": 4,
+          "readmission_rate": 0.30769
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "3",
+          "encounters": 7,
+          "readmissions": 0,
+          "readmission_rate": 0.0
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "4+",
+          "encounters": 11,
+          "readmissions": 2,
+          "readmission_rate": 0.18182
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "0",
+          "encounters": 318,
+          "readmissions": 27,
+          "readmission_rate": 0.08491
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "1",
+          "encounters": 67,
+          "readmissions": 5,
+          "readmission_rate": 0.07463
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "2",
+          "encounters": 21,
+          "readmissions": 1,
+          "readmission_rate": 0.04762
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "3",
+          "encounters": 7,
+          "readmissions": 1,
+          "readmission_rate": 0.14286
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "4+",
+          "encounters": 14,
+          "readmissions": 1,
+          "readmission_rate": 0.07143
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "0",
+          "encounters": 497,
+          "readmissions": 31,
+          "readmission_rate": 0.06237
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "1",
+          "encounters": 127,
+          "readmissions": 19,
+          "readmission_rate": 0.14961
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "2",
+          "encounters": 40,
+          "readmissions": 8,
+          "readmission_rate": 0.2
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "3",
+          "encounters": 14,
+          "readmissions": 2,
+          "readmission_rate": 0.14286
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "4+",
+          "encounters": 24,
+          "readmissions": 8,
+          "readmission_rate": 0.33333
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "0",
+          "encounters": 682,
+          "readmissions": 67,
+          "readmission_rate": 0.09824
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "1",
+          "encounters": 214,
+          "readmissions": 31,
+          "readmission_rate": 0.14486
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "2",
+          "encounters": 75,
+          "readmissions": 13,
+          "readmission_rate": 0.17333
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "3",
+          "encounters": 33,
+          "readmissions": 5,
+          "readmission_rate": 0.15152
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "4+",
+          "encounters": 26,
+          "readmissions": 6,
+          "readmission_rate": 0.23077
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "0",
+          "encounters": 853,
+          "readmissions": 88,
+          "readmission_rate": 0.10317
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "1",
+          "encounters": 272,
+          "readmissions": 37,
+          "readmission_rate": 0.13603
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "2",
+          "encounters": 121,
+          "readmissions": 24,
+          "readmission_rate": 0.19835
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "3",
+          "encounters": 42,
+          "readmissions": 5,
+          "readmission_rate": 0.11905
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "4+",
+          "encounters": 41,
+          "readmissions": 10,
+          "readmission_rate": 0.2439
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "0",
+          "encounters": 776,
+          "readmissions": 79,
+          "readmission_rate": 0.1018
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "1",
+          "encounters": 288,
+          "readmissions": 32,
+          "readmission_rate": 0.11111
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "2",
+          "encounters": 108,
+          "readmissions": 16,
+          "readmission_rate": 0.14815
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "3",
+          "encounters": 44,
+          "readmissions": 6,
+          "readmission_rate": 0.13636
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "4+",
+          "encounters": 38,
+          "readmissions": 9,
+          "readmission_rate": 0.23684
+        }
+      ],
+      "Neoplasms": [
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "0",
+          "encounters": 41,
+          "readmissions": 3,
+          "readmission_rate": 0.07317
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "1",
+          "encounters": 3,
+          "readmissions": 0,
+          "readmission_rate": 0.0
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "2",
+          "encounters": 2,
+          "readmissions": 1,
+          "readmission_rate": 0.5
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "3",
+          "encounters": 0,
+          "readmissions": 0,
+          "readmission_rate": null
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "4+",
+          "encounters": 0,
+          "readmissions": 0,
+          "readmission_rate": null
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "0",
+          "encounters": 192,
+          "readmissions": 16,
+          "readmission_rate": 0.08333
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "1",
+          "encounters": 18,
+          "readmissions": 3,
+          "readmission_rate": 0.16667
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "2",
+          "encounters": 9,
+          "readmissions": 1,
+          "readmission_rate": 0.11111
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "3",
+          "encounters": 4,
+          "readmissions": 2,
+          "readmission_rate": 0.5
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "4+",
+          "encounters": 3,
+          "readmissions": 1,
+          "readmission_rate": 0.33333
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "0",
+          "encounters": 412,
+          "readmissions": 36,
+          "readmission_rate": 0.08738
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "1",
+          "encounters": 68,
+          "readmissions": 8,
+          "readmission_rate": 0.11765
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "2",
+          "encounters": 21,
+          "readmissions": 5,
+          "readmission_rate": 0.2381
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "3",
+          "encounters": 8,
+          "readmissions": 1,
+          "readmission_rate": 0.125
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "4+",
+          "encounters": 10,
+          "readmissions": 6,
+          "readmission_rate": 0.6
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "0",
+          "encounters": 695,
+          "readmissions": 65,
+          "readmission_rate": 0.09353
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "1",
+          "encounters": 120,
+          "readmissions": 15,
+          "readmission_rate": 0.125
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "2",
+          "encounters": 34,
+          "readmissions": 6,
+          "readmission_rate": 0.17647
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "3",
+          "encounters": 13,
+          "readmissions": 4,
+          "readmission_rate": 0.30769
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "4+",
+          "encounters": 12,
+          "readmissions": 5,
+          "readmission_rate": 0.41667
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "0",
+          "encounters": 686,
+          "readmissions": 69,
+          "readmission_rate": 0.10058
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "1",
+          "encounters": 158,
+          "readmissions": 20,
+          "readmission_rate": 0.12658
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "2",
+          "encounters": 48,
+          "readmissions": 7,
+          "readmission_rate": 0.14583
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "3",
+          "encounters": 9,
+          "readmissions": 0,
+          "readmission_rate": 0.0
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "4+",
+          "encounters": 29,
+          "readmissions": 14,
+          "readmission_rate": 0.48276
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "0",
+          "encounters": 391,
+          "readmissions": 34,
+          "readmission_rate": 0.08696
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "1",
+          "encounters": 99,
+          "readmissions": 10,
+          "readmission_rate": 0.10101
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "2",
+          "encounters": 28,
+          "readmissions": 6,
+          "readmission_rate": 0.21429
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "3",
+          "encounters": 12,
+          "readmissions": 2,
+          "readmission_rate": 0.16667
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "4+",
+          "encounters": 6,
+          "readmissions": 1,
+          "readmission_rate": 0.16667
+        }
+      ],
+      "Digestive": [
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "0",
+          "encounters": 346,
+          "readmissions": 17,
+          "readmission_rate": 0.04913
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "1",
+          "encounters": 80,
+          "readmissions": 11,
+          "readmission_rate": 0.1375
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "2",
+          "encounters": 45,
+          "readmissions": 16,
+          "readmission_rate": 0.35556
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "3",
+          "encounters": 21,
+          "readmissions": 10,
+          "readmission_rate": 0.47619
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "4+",
+          "encounters": 51,
+          "readmissions": 25,
+          "readmission_rate": 0.4902
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "0",
+          "encounters": 748,
+          "readmissions": 54,
+          "readmission_rate": 0.07219
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "1",
+          "encounters": 174,
+          "readmissions": 19,
+          "readmission_rate": 0.1092
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "2",
+          "encounters": 65,
+          "readmissions": 13,
+          "readmission_rate": 0.2
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "3",
+          "encounters": 44,
+          "readmissions": 5,
+          "readmission_rate": 0.11364
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "4+",
+          "encounters": 83,
+          "readmissions": 40,
+          "readmission_rate": 0.48193
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "0",
+          "encounters": 1130,
+          "readmissions": 65,
+          "readmission_rate": 0.05752
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "1",
+          "encounters": 285,
+          "readmissions": 44,
+          "readmission_rate": 0.15439
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "2",
+          "encounters": 126,
+          "readmissions": 26,
+          "readmission_rate": 0.20635
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "3",
+          "encounters": 52,
+          "readmissions": 5,
+          "readmission_rate": 0.09615
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "4+",
+          "encounters": 89,
+          "readmissions": 39,
+          "readmission_rate": 0.4382
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "0",
+          "encounters": 1374,
+          "readmissions": 101,
+          "readmission_rate": 0.07351
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "1",
+          "encounters": 417,
+          "readmissions": 53,
+          "readmission_rate": 0.1271
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "2",
+          "encounters": 128,
+          "readmissions": 20,
+          "readmission_rate": 0.15625
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "3",
+          "encounters": 65,
+          "readmissions": 16,
+          "readmission_rate": 0.24615
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "4+",
+          "encounters": 64,
+          "readmissions": 13,
+          "readmission_rate": 0.20312
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "0",
+          "encounters": 1483,
+          "readmissions": 129,
+          "readmission_rate": 0.08699
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "1",
+          "encounters": 448,
+          "readmissions": 48,
+          "readmission_rate": 0.10714
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "2",
+          "encounters": 167,
+          "readmissions": 25,
+          "readmission_rate": 0.1497
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "3",
+          "encounters": 55,
+          "readmissions": 12,
+          "readmission_rate": 0.21818
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "4+",
+          "encounters": 52,
+          "readmissions": 17,
+          "readmission_rate": 0.32692
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "0",
+          "encounters": 1113,
+          "readmissions": 101,
+          "readmission_rate": 0.09075
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "1",
+          "encounters": 377,
+          "readmissions": 49,
+          "readmission_rate": 0.12997
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "2",
+          "encounters": 139,
+          "readmissions": 16,
+          "readmission_rate": 0.11511
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "3",
+          "encounters": 44,
+          "readmissions": 9,
+          "readmission_rate": 0.20455
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "4+",
+          "encounters": 68,
+          "readmissions": 12,
+          "readmission_rate": 0.17647
+        }
+      ],
+      "Respiratory": [
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "0",
+          "encounters": 356,
+          "readmissions": 22,
+          "readmission_rate": 0.0618
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "1",
+          "encounters": 71,
+          "readmissions": 7,
+          "readmission_rate": 0.09859
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "2",
+          "encounters": 33,
+          "readmissions": 5,
+          "readmission_rate": 0.15152
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "3",
+          "encounters": 23,
+          "readmissions": 4,
+          "readmission_rate": 0.17391
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "4+",
+          "encounters": 24,
+          "readmissions": 10,
+          "readmission_rate": 0.41667
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "0",
+          "encounters": 1000,
+          "readmissions": 51,
+          "readmission_rate": 0.051
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "1",
+          "encounters": 218,
+          "readmissions": 19,
+          "readmission_rate": 0.08716
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "2",
+          "encounters": 82,
+          "readmissions": 13,
+          "readmission_rate": 0.15854
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "3",
+          "encounters": 49,
+          "readmissions": 7,
+          "readmission_rate": 0.14286
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "4+",
+          "encounters": 41,
+          "readmissions": 8,
+          "readmission_rate": 0.19512
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "0",
+          "encounters": 1695,
+          "readmissions": 69,
+          "readmission_rate": 0.04071
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "1",
+          "encounters": 457,
+          "readmissions": 49,
+          "readmission_rate": 0.10722
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "2",
+          "encounters": 170,
+          "readmissions": 26,
+          "readmission_rate": 0.15294
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "3",
+          "encounters": 89,
+          "readmissions": 24,
+          "readmission_rate": 0.26966
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "4+",
+          "encounters": 109,
+          "readmissions": 26,
+          "readmission_rate": 0.23853
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "0",
+          "encounters": 1994,
+          "readmissions": 122,
+          "readmission_rate": 0.06118
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "1",
+          "encounters": 567,
+          "readmissions": 68,
+          "readmission_rate": 0.11993
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "2",
+          "encounters": 267,
+          "readmissions": 36,
+          "readmission_rate": 0.13483
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "3",
+          "encounters": 117,
+          "readmissions": 27,
+          "readmission_rate": 0.23077
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "4+",
+          "encounters": 148,
+          "readmissions": 52,
+          "readmission_rate": 0.35135
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "0",
+          "encounters": 2286,
+          "readmissions": 188,
+          "readmission_rate": 0.08224
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "1",
+          "encounters": 666,
+          "readmissions": 92,
+          "readmission_rate": 0.13814
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "2",
+          "encounters": 298,
+          "readmissions": 49,
+          "readmission_rate": 0.16443
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "3",
+          "encounters": 141,
+          "readmissions": 39,
+          "readmission_rate": 0.2766
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "4+",
+          "encounters": 138,
+          "readmissions": 42,
+          "readmission_rate": 0.30435
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "0",
+          "encounters": 1873,
+          "readmissions": 183,
+          "readmission_rate": 0.0977
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "1",
+          "encounters": 620,
+          "readmissions": 70,
+          "readmission_rate": 0.1129
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "2",
+          "encounters": 241,
+          "readmissions": 52,
+          "readmission_rate": 0.21577
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "3",
+          "encounters": 82,
+          "readmissions": 14,
+          "readmission_rate": 0.17073
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "4+",
+          "encounters": 79,
+          "readmissions": 28,
+          "readmission_rate": 0.35443
+        }
+      ],
+      "Musculoskeletal": [
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "0",
+          "encounters": 110,
+          "readmissions": 4,
+          "readmission_rate": 0.03636
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "1",
+          "encounters": 12,
+          "readmissions": 0,
+          "readmission_rate": 0.0
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "2",
+          "encounters": 9,
+          "readmissions": 3,
+          "readmission_rate": 0.33333
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "3",
+          "encounters": 4,
+          "readmissions": 1,
+          "readmission_rate": 0.25
+        },
+        {
+          "age_band": "Under 40",
+          "inpatient_bin": "4+",
+          "encounters": 6,
+          "readmissions": 4,
+          "readmission_rate": 0.66667
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "0",
+          "encounters": 332,
+          "readmissions": 20,
+          "readmission_rate": 0.06024
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "1",
+          "encounters": 59,
+          "readmissions": 9,
+          "readmission_rate": 0.15254
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "2",
+          "encounters": 25,
+          "readmissions": 8,
+          "readmission_rate": 0.32
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "3",
+          "encounters": 6,
+          "readmissions": 3,
+          "readmission_rate": 0.5
+        },
+        {
+          "age_band": "40-49",
+          "inpatient_bin": "4+",
+          "encounters": 11,
+          "readmissions": 4,
+          "readmission_rate": 0.36364
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "0",
+          "encounters": 751,
+          "readmissions": 49,
+          "readmission_rate": 0.06525
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "1",
+          "encounters": 117,
+          "readmissions": 9,
+          "readmission_rate": 0.07692
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "2",
+          "encounters": 31,
+          "readmissions": 5,
+          "readmission_rate": 0.16129
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "3",
+          "encounters": 18,
+          "readmissions": 2,
+          "readmission_rate": 0.11111
+        },
+        {
+          "age_band": "50-59",
+          "inpatient_bin": "4+",
+          "encounters": 9,
+          "readmissions": 3,
+          "readmission_rate": 0.33333
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "0",
+          "encounters": 1123,
+          "readmissions": 80,
+          "readmission_rate": 0.07124
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "1",
+          "encounters": 169,
+          "readmissions": 15,
+          "readmission_rate": 0.08876
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "2",
+          "encounters": 53,
+          "readmissions": 9,
+          "readmission_rate": 0.16981
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "3",
+          "encounters": 18,
+          "readmissions": 6,
+          "readmission_rate": 0.33333
+        },
+        {
+          "age_band": "60-69",
+          "inpatient_bin": "4+",
+          "encounters": 10,
+          "readmissions": 4,
+          "readmission_rate": 0.4
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "0",
+          "encounters": 1131,
+          "readmissions": 126,
+          "readmission_rate": 0.11141
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "1",
+          "encounters": 210,
+          "readmissions": 23,
+          "readmission_rate": 0.10952
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "2",
+          "encounters": 51,
+          "readmissions": 8,
+          "readmission_rate": 0.15686
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "3",
+          "encounters": 18,
+          "readmissions": 6,
+          "readmission_rate": 0.33333
+        },
+        {
+          "age_band": "70-79",
+          "inpatient_bin": "4+",
+          "encounters": 17,
+          "readmissions": 1,
+          "readmission_rate": 0.05882
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "0",
+          "encounters": 484,
+          "readmissions": 50,
+          "readmission_rate": 0.10331
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "1",
+          "encounters": 104,
+          "readmissions": 7,
+          "readmission_rate": 0.06731
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "2",
+          "encounters": 30,
+          "readmissions": 8,
+          "readmission_rate": 0.26667
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "3",
+          "encounters": 13,
+          "readmissions": 3,
+          "readmission_rate": 0.23077
+        },
+        {
+          "age_band": "80+",
+          "inpatient_bin": "4+",
+          "encounters": 4,
+          "readmissions": 1,
+          "readmission_rate": 0.25
+        }
+      ]
+    }
+  },
+  "cohorts": {
+    "by_age": [
+      {
+        "age_band": "Under 40",
+        "encounters": 6263,
+        "readmissions_30d": 703.0,
+        "readmission_rate_pct": 11.22,
+        "diff_vs_baseline_pts": -0.16,
+        "cumulative_readmissions_pct": 6.2
+      },
+      {
+        "age_band": "40-49",
+        "encounters": 9607,
+        "readmissions_30d": 1024.0,
+        "readmission_rate_pct": 10.66,
+        "diff_vs_baseline_pts": -0.73,
+        "cumulative_readmissions_pct": 15.3
+      },
+      {
+        "age_band": "50-59",
+        "encounters": 17060,
+        "readmissions_30d": 1667.0,
+        "readmission_rate_pct": 9.77,
+        "diff_vs_baseline_pts": -1.62,
+        "cumulative_readmissions_pct": 30.0
+      },
+      {
+        "age_band": "60-69",
+        "encounters": 22059,
+        "readmissions_30d": 2493.0,
+        "readmission_rate_pct": 11.3,
+        "diff_vs_baseline_pts": -0.09,
+        "cumulative_readmissions_pct": 52.0
+      },
+      {
+        "age_band": "70-79",
+        "encounters": 25331,
+        "readmissions_30d": 3054.0,
+        "readmission_rate_pct": 12.06,
+        "diff_vs_baseline_pts": 0.67,
+        "cumulative_readmissions_pct": 79.0
+      },
+      {
+        "age_band": "80+",
+        "encounters": 19023,
+        "readmissions_30d": 2373.0,
+        "readmission_rate_pct": 12.47,
+        "diff_vs_baseline_pts": 1.09,
+        "cumulative_readmissions_pct": 100.0
+      }
+    ],
+    "by_prior_inpatient": [
+      {
+        "inpatient_bin": "0",
+        "encounters": 66245,
+        "encounter_share_pct": 66.7,
+        "readmissions_30d": 5690.0,
+        "readmission_rate_pct": 8.59,
+        "step_increase_pts": NaN,
+        "share_from_this_or_higher_pct": 100.0
+      },
+      {
+        "inpatient_bin": "1",
+        "encounters": 18984,
+        "encounter_share_pct": 19.1,
+        "readmissions_30d": 2516.0,
+        "readmission_rate_pct": 13.25,
+        "step_increase_pts": 4.66,
+        "share_from_this_or_higher_pct": 49.7
+      },
+      {
+        "inpatient_bin": "2",
+        "encounters": 7300,
+        "encounter_share_pct": 7.3,
+        "readmissions_30d": 1309.0,
+        "readmission_rate_pct": 17.93,
+        "step_increase_pts": 4.68,
+        "share_from_this_or_higher_pct": 27.5
+      },
+      {
+        "inpatient_bin": "3",
+        "encounters": 3271,
+        "encounter_share_pct": 3.3,
+        "readmissions_30d": 688.0,
+        "readmission_rate_pct": 21.03,
+        "step_increase_pts": 3.1,
+        "share_from_this_or_higher_pct": 15.9
+      },
+      {
+        "inpatient_bin": "4+",
+        "encounters": 3543,
+        "encounter_share_pct": 3.6,
+        "readmissions_30d": 1111.0,
+        "readmission_rate_pct": 31.36,
+        "step_increase_pts": 10.32,
+        "share_from_this_or_higher_pct": 9.8
+      }
+    ],
+    "by_diagnosis": [
+      {
+        "risk_rank": 1,
+        "diag_1_group": "Diabetes",
+        "encounters": 8661,
+        "volume_share_pct": 8.7,
+        "readmissions_30d": 1135.0,
+        "readmission_rate_pct": 13.1
+      },
+      {
+        "risk_rank": 2,
+        "diag_1_group": "Injury",
+        "encounters": 6853,
+        "volume_share_pct": 6.9,
+        "readmissions_30d": 850.0,
+        "readmission_rate_pct": 12.4
+      },
+      {
+        "risk_rank": 3,
+        "diag_1_group": "Other",
+        "encounters": 17813,
+        "volume_share_pct": 17.9,
+        "readmissions_30d": 2084.0,
+        "readmission_rate_pct": 11.7
+      },
+      {
+        "risk_rank": 4,
+        "diag_1_group": "Circulatory",
+        "encounters": 29681,
+        "volume_share_pct": 29.9,
+        "readmissions_30d": 3469.0,
+        "readmission_rate_pct": 11.69
+      },
+      {
+        "risk_rank": 5,
+        "diag_1_group": "Genitourinary",
+        "encounters": 5002,
+        "volume_share_pct": 5.0,
+        "readmissions_30d": 552.0,
+        "readmission_rate_pct": 11.04
+      },
+      {
+        "risk_rank": 6,
+        "diag_1_group": "Neoplasms",
+        "encounters": 3131,
+        "volume_share_pct": 3.2,
+        "readmissions_30d": 341.0,
+        "readmission_rate_pct": 10.89
+      },
+      {
+        "risk_rank": 7,
+        "diag_1_group": "Digestive",
+        "encounters": 9333,
+        "volume_share_pct": 9.4,
+        "readmissions_30d": 1010.0,
+        "readmission_rate_pct": 10.82
+      },
+      {
+        "risk_rank": 8,
+        "diag_1_group": "Respiratory",
+        "encounters": 13934,
+        "volume_share_pct": 14.0,
+        "readmissions_30d": 1402.0,
+        "readmission_rate_pct": 10.06
+      },
+      {
+        "risk_rank": 9,
+        "diag_1_group": "Musculoskeletal",
+        "encounters": 4935,
+        "volume_share_pct": 5.0,
+        "readmissions_30d": 471.0,
+        "readmission_rate_pct": 9.54
+      }
+    ],
+    "by_discharge": [
+      {
+        "risk_rank": 1,
+        "discharge_group": "Rehab / Inpatient Transfer",
+        "encounters": 5861,
+        "encounter_share_pct": 5.9,
+        "readmissions_30d": 1222.0,
+        "readmission_rate_pct": 20.85,
+        "relative_risk_vs_avg": 1.83
+      },
+      {
+        "risk_rank": 2,
+        "discharge_group": "Skilled Nursing / ICF",
+        "encounters": 14880,
+        "encounter_share_pct": 15.0,
+        "readmissions_30d": 2185.0,
+        "readmission_rate_pct": 14.68,
+        "relative_risk_vs_avg": 1.29
+      },
+      {
+        "risk_rank": 3,
+        "discharge_group": "Left AMA",
+        "encounters": 623,
+        "encounter_share_pct": 0.6,
+        "readmissions_30d": 90.0,
+        "readmission_rate_pct": 14.45,
+        "relative_risk_vs_avg": 1.27
+      },
+      {
+        "risk_rank": 4,
+        "discharge_group": "Home Health Service",
+        "encounters": 13010,
+        "encounter_share_pct": 13.1,
+        "readmissions_30d": 1653.0,
+        "readmission_rate_pct": 12.71,
+        "relative_risk_vs_avg": 1.12
+      },
+      {
+        "risk_rank": 5,
+        "discharge_group": "Other / Unknown",
+        "encounters": 4735,
+        "encounter_share_pct": 4.8,
+        "readmissions_30d": 562.0,
+        "readmission_rate_pct": 11.87,
+        "relative_risk_vs_avg": 1.04
+      },
+      {
+        "risk_rank": 6,
+        "discharge_group": "Discharged to Home",
+        "encounters": 60234,
+        "encounter_share_pct": 60.6,
+        "readmissions_30d": 5602.0,
+        "readmission_rate_pct": 9.3,
+        "relative_risk_vs_avg": 0.82
+      }
+    ],
+    "by_admission_los": [
+      {
+        "admission_type_group": "Elective",
+        "los_tier": "1-2 days",
+        "encounters": 6247,
+        "readmission_rate_pct": 8.77,
+        "group_unweighted_avg_pct": 10.92
+      },
+      {
+        "admission_type_group": "Elective",
+        "los_tier": "3-4 days",
+        "encounters": 5515,
+        "readmission_rate_pct": 10.24,
+        "group_unweighted_avg_pct": 10.92
+      },
+      {
+        "admission_type_group": "Elective",
+        "los_tier": "5-7 days",
+        "encounters": 4096,
+        "readmission_rate_pct": 11.84,
+        "group_unweighted_avg_pct": 10.92
+      },
+      {
+        "admission_type_group": "Elective",
+        "los_tier": "8-14 days",
+        "encounters": 2810,
+        "readmission_rate_pct": 12.81,
+        "group_unweighted_avg_pct": 10.92
+      },
+      {
+        "admission_type_group": "Emergency",
+        "los_tier": "1-2 days",
+        "encounters": 15918,
+        "readmission_rate_pct": 9.42,
+        "group_unweighted_avg_pct": 12.25
+      },
+      {
+        "admission_type_group": "Emergency",
+        "los_tier": "3-4 days",
+        "encounters": 16864,
+        "readmission_rate_pct": 12.09,
+        "group_unweighted_avg_pct": 12.25
+      },
+      {
+        "admission_type_group": "Emergency",
+        "los_tier": "5-7 days",
+        "encounters": 12156,
+        "readmission_rate_pct": 12.96,
+        "group_unweighted_avg_pct": 12.25
+      },
+      {
+        "admission_type_group": "Emergency",
+        "los_tier": "8-14 days",
+        "encounters": 7433,
+        "readmission_rate_pct": 14.53,
+        "group_unweighted_avg_pct": 12.25
+      },
+      {
+        "admission_type_group": "Urgent",
+        "los_tier": "1-2 days",
+        "encounters": 5280,
+        "readmission_rate_pct": 9.64,
+        "group_unweighted_avg_pct": 11.6
+      },
+      {
+        "admission_type_group": "Urgent",
+        "los_tier": "3-4 days",
+        "encounters": 5435,
+        "readmission_rate_pct": 11.06,
+        "group_unweighted_avg_pct": 11.6
+      },
+      {
+        "admission_type_group": "Urgent",
+        "los_tier": "5-7 days",
+        "encounters": 4371,
+        "readmission_rate_pct": 12.45,
+        "group_unweighted_avg_pct": 11.6
+      },
+      {
+        "admission_type_group": "Urgent",
+        "los_tier": "8-14 days",
+        "encounters": 3046,
+        "readmission_rate_pct": 13.26,
+        "group_unweighted_avg_pct": 11.6
+      }
+    ]
+  },
+  "decision_curve": {
+    "test_encounters": 19802,
+    "test_readmissions": 2216,
+    "cohort_scale_factor": 5.016816,
+    "percentiles": [
+      {
+        "capacity_pct": 1,
+        "threshold": 0.36506,
+        "calls_test": 198,
+        "readmissions_caught_test": 96,
+        "caught_per_100_calls": 48.48,
+        "recall": 0.04332
+      },
+      {
+        "capacity_pct": 2,
+        "threshold": 0.30835,
+        "calls_test": 396,
+        "readmissions_caught_test": 162,
+        "caught_per_100_calls": 40.91,
+        "recall": 0.0731
+      },
+      {
+        "capacity_pct": 3,
+        "threshold": 0.27235,
+        "calls_test": 594,
+        "readmissions_caught_test": 209,
+        "caught_per_100_calls": 35.19,
+        "recall": 0.09431
+      },
+      {
+        "capacity_pct": 4,
+        "threshold": 0.24792,
+        "calls_test": 792,
+        "readmissions_caught_test": 259,
+        "caught_per_100_calls": 32.7,
+        "recall": 0.11688
+      },
+      {
+        "capacity_pct": 5,
+        "threshold": 0.23279,
+        "calls_test": 990,
+        "readmissions_caught_test": 307,
+        "caught_per_100_calls": 31.01,
+        "recall": 0.13854
+      },
+      {
+        "capacity_pct": 6,
+        "threshold": 0.22336,
+        "calls_test": 1188,
+        "readmissions_caught_test": 353,
+        "caught_per_100_calls": 29.71,
+        "recall": 0.1593
+      },
+      {
+        "capacity_pct": 7,
+        "threshold": 0.21389,
+        "calls_test": 1386,
+        "readmissions_caught_test": 392,
+        "caught_per_100_calls": 28.28,
+        "recall": 0.1769
+      },
+      {
+        "capacity_pct": 8,
+        "threshold": 0.20526,
+        "calls_test": 1584,
+        "readmissions_caught_test": 435,
+        "caught_per_100_calls": 27.46,
+        "recall": 0.1963
+      },
+      {
+        "capacity_pct": 9,
+        "threshold": 0.19882,
+        "calls_test": 1782,
+        "readmissions_caught_test": 474,
+        "caught_per_100_calls": 26.6,
+        "recall": 0.2139
+      },
+      {
+        "capacity_pct": 10,
+        "threshold": 0.19365,
+        "calls_test": 1980,
+        "readmissions_caught_test": 518,
+        "caught_per_100_calls": 26.16,
+        "recall": 0.23375
+      },
+      {
+        "capacity_pct": 11,
+        "threshold": 0.18845,
+        "calls_test": 2178,
+        "readmissions_caught_test": 548,
+        "caught_per_100_calls": 25.16,
+        "recall": 0.24729
+      },
+      {
+        "capacity_pct": 12,
+        "threshold": 0.18324,
+        "calls_test": 2376,
+        "readmissions_caught_test": 582,
+        "caught_per_100_calls": 24.49,
+        "recall": 0.26264
+      },
+      {
+        "capacity_pct": 13,
+        "threshold": 0.17923,
+        "calls_test": 2574,
+        "readmissions_caught_test": 618,
+        "caught_per_100_calls": 24.01,
+        "recall": 0.27888
+      },
+      {
+        "capacity_pct": 14,
+        "threshold": 0.17499,
+        "calls_test": 2772,
+        "readmissions_caught_test": 657,
+        "caught_per_100_calls": 23.7,
+        "recall": 0.29648
+      },
+      {
+        "capacity_pct": 15,
+        "threshold": 0.17068,
+        "calls_test": 2970,
+        "readmissions_caught_test": 701,
+        "caught_per_100_calls": 23.6,
+        "recall": 0.31634
+      },
+      {
+        "capacity_pct": 16,
+        "threshold": 0.16704,
+        "calls_test": 3168,
+        "readmissions_caught_test": 725,
+        "caught_per_100_calls": 22.89,
+        "recall": 0.32717
+      },
+      {
+        "capacity_pct": 17,
+        "threshold": 0.16311,
+        "calls_test": 3366,
+        "readmissions_caught_test": 749,
+        "caught_per_100_calls": 22.25,
+        "recall": 0.338
+      },
+      {
+        "capacity_pct": 18,
+        "threshold": 0.15934,
+        "calls_test": 3564,
+        "readmissions_caught_test": 782,
+        "caught_per_100_calls": 21.94,
+        "recall": 0.35289
+      },
+      {
+        "capacity_pct": 19,
+        "threshold": 0.15581,
+        "calls_test": 3762,
+        "readmissions_caught_test": 812,
+        "caught_per_100_calls": 21.58,
+        "recall": 0.36643
+      },
+      {
+        "capacity_pct": 20,
+        "threshold": 0.15266,
+        "calls_test": 3960,
+        "readmissions_caught_test": 838,
+        "caught_per_100_calls": 21.16,
+        "recall": 0.37816
+      },
+      {
+        "capacity_pct": 21,
+        "threshold": 0.14863,
+        "calls_test": 4158,
+        "readmissions_caught_test": 862,
+        "caught_per_100_calls": 20.73,
+        "recall": 0.38899
+      },
+      {
+        "capacity_pct": 22,
+        "threshold": 0.14555,
+        "calls_test": 4356,
+        "readmissions_caught_test": 889,
+        "caught_per_100_calls": 20.41,
+        "recall": 0.40117
+      },
+      {
+        "capacity_pct": 23,
+        "threshold": 0.14267,
+        "calls_test": 4554,
+        "readmissions_caught_test": 916,
+        "caught_per_100_calls": 20.11,
+        "recall": 0.41336
+      },
+      {
+        "capacity_pct": 24,
+        "threshold": 0.13998,
+        "calls_test": 4752,
+        "readmissions_caught_test": 944,
+        "caught_per_100_calls": 19.87,
+        "recall": 0.42599
+      },
+      {
+        "capacity_pct": 25,
+        "threshold": 0.13773,
+        "calls_test": 4950,
+        "readmissions_caught_test": 974,
+        "caught_per_100_calls": 19.68,
+        "recall": 0.43953
+      },
+      {
+        "capacity_pct": 26,
+        "threshold": 0.13583,
+        "calls_test": 5149,
+        "readmissions_caught_test": 998,
+        "caught_per_100_calls": 19.38,
+        "recall": 0.45036
+      },
+      {
+        "capacity_pct": 27,
+        "threshold": 0.13346,
+        "calls_test": 5347,
+        "readmissions_caught_test": 1023,
+        "caught_per_100_calls": 19.13,
+        "recall": 0.46164
+      },
+      {
+        "capacity_pct": 28,
+        "threshold": 0.1315,
+        "calls_test": 5545,
+        "readmissions_caught_test": 1048,
+        "caught_per_100_calls": 18.9,
+        "recall": 0.47292
+      },
+      {
+        "capacity_pct": 29,
+        "threshold": 0.12969,
+        "calls_test": 5743,
+        "readmissions_caught_test": 1078,
+        "caught_per_100_calls": 18.77,
+        "recall": 0.48646
+      },
+      {
+        "capacity_pct": 30,
+        "threshold": 0.12801,
+        "calls_test": 5941,
+        "readmissions_caught_test": 1109,
+        "caught_per_100_calls": 18.67,
+        "recall": 0.50045
+      },
+      {
+        "capacity_pct": 31,
+        "threshold": 0.12614,
+        "calls_test": 6139,
+        "readmissions_caught_test": 1135,
+        "caught_per_100_calls": 18.49,
+        "recall": 0.51218
+      },
+      {
+        "capacity_pct": 32,
+        "threshold": 0.12456,
+        "calls_test": 6337,
+        "readmissions_caught_test": 1162,
+        "caught_per_100_calls": 18.34,
+        "recall": 0.52437
+      },
+      {
+        "capacity_pct": 33,
+        "threshold": 0.12293,
+        "calls_test": 6535,
+        "readmissions_caught_test": 1183,
+        "caught_per_100_calls": 18.1,
+        "recall": 0.53384
+      },
+      {
+        "capacity_pct": 34,
+        "threshold": 0.12151,
+        "calls_test": 6733,
+        "readmissions_caught_test": 1210,
+        "caught_per_100_calls": 17.97,
+        "recall": 0.54603
+      },
+      {
+        "capacity_pct": 35,
+        "threshold": 0.12002,
+        "calls_test": 6931,
+        "readmissions_caught_test": 1232,
+        "caught_per_100_calls": 17.78,
+        "recall": 0.55596
+      },
+      {
+        "capacity_pct": 36,
+        "threshold": 0.1185,
+        "calls_test": 7129,
+        "readmissions_caught_test": 1257,
+        "caught_per_100_calls": 17.63,
+        "recall": 0.56724
+      },
+      {
+        "capacity_pct": 37,
+        "threshold": 0.11707,
+        "calls_test": 7327,
+        "readmissions_caught_test": 1273,
+        "caught_per_100_calls": 17.37,
+        "recall": 0.57446
+      },
+      {
+        "capacity_pct": 38,
+        "threshold": 0.11579,
+        "calls_test": 7525,
+        "readmissions_caught_test": 1298,
+        "caught_per_100_calls": 17.25,
+        "recall": 0.58574
+      },
+      {
+        "capacity_pct": 39,
+        "threshold": 0.11443,
+        "calls_test": 7723,
+        "readmissions_caught_test": 1325,
+        "caught_per_100_calls": 17.16,
+        "recall": 0.59792
+      },
+      {
+        "capacity_pct": 40,
+        "threshold": 0.11298,
+        "calls_test": 7921,
+        "readmissions_caught_test": 1342,
+        "caught_per_100_calls": 16.94,
+        "recall": 0.6056
+      },
+      {
+        "capacity_pct": 41,
+        "threshold": 0.11149,
+        "calls_test": 8119,
+        "readmissions_caught_test": 1366,
+        "caught_per_100_calls": 16.82,
+        "recall": 0.61643
+      },
+      {
+        "capacity_pct": 42,
+        "threshold": 0.11011,
+        "calls_test": 8317,
+        "readmissions_caught_test": 1393,
+        "caught_per_100_calls": 16.75,
+        "recall": 0.62861
+      },
+      {
+        "capacity_pct": 43,
+        "threshold": 0.10866,
+        "calls_test": 8515,
+        "readmissions_caught_test": 1412,
+        "caught_per_100_calls": 16.58,
+        "recall": 0.63718
+      },
+      {
+        "capacity_pct": 44,
+        "threshold": 0.10714,
+        "calls_test": 8713,
+        "readmissions_caught_test": 1434,
+        "caught_per_100_calls": 16.46,
+        "recall": 0.64711
+      },
+      {
+        "capacity_pct": 45,
+        "threshold": 0.10574,
+        "calls_test": 8911,
+        "readmissions_caught_test": 1449,
+        "caught_per_100_calls": 16.26,
+        "recall": 0.65388
+      },
+      {
+        "capacity_pct": 46,
+        "threshold": 0.1044,
+        "calls_test": 9109,
+        "readmissions_caught_test": 1472,
+        "caught_per_100_calls": 16.16,
+        "recall": 0.66426
+      },
+      {
+        "capacity_pct": 47,
+        "threshold": 0.10281,
+        "calls_test": 9307,
+        "readmissions_caught_test": 1492,
+        "caught_per_100_calls": 16.03,
+        "recall": 0.67329
+      },
+      {
+        "capacity_pct": 48,
+        "threshold": 0.1015,
+        "calls_test": 9505,
+        "readmissions_caught_test": 1510,
+        "caught_per_100_calls": 15.89,
+        "recall": 0.68141
+      },
+      {
+        "capacity_pct": 49,
+        "threshold": 0.10003,
+        "calls_test": 9703,
+        "readmissions_caught_test": 1534,
+        "caught_per_100_calls": 15.81,
+        "recall": 0.69224
+      },
+      {
+        "capacity_pct": 50,
+        "threshold": 0.09865,
+        "calls_test": 9901,
+        "readmissions_caught_test": 1555,
+        "caught_per_100_calls": 15.71,
+        "recall": 0.70171
+      },
+      {
+        "capacity_pct": 51,
+        "threshold": 0.09719,
+        "calls_test": 10099,
+        "readmissions_caught_test": 1572,
+        "caught_per_100_calls": 15.57,
+        "recall": 0.70939
+      },
+      {
+        "capacity_pct": 52,
+        "threshold": 0.0957,
+        "calls_test": 10297,
+        "readmissions_caught_test": 1587,
+        "caught_per_100_calls": 15.41,
+        "recall": 0.71616
+      },
+      {
+        "capacity_pct": 53,
+        "threshold": 0.0942,
+        "calls_test": 10495,
+        "readmissions_caught_test": 1613,
+        "caught_per_100_calls": 15.37,
+        "recall": 0.72789
+      },
+      {
+        "capacity_pct": 54,
+        "threshold": 0.09264,
+        "calls_test": 10693,
+        "readmissions_caught_test": 1624,
+        "caught_per_100_calls": 15.19,
+        "recall": 0.73285
+      },
+      {
+        "capacity_pct": 55,
+        "threshold": 0.09112,
+        "calls_test": 10891,
+        "readmissions_caught_test": 1639,
+        "caught_per_100_calls": 15.05,
+        "recall": 0.73962
+      },
+      {
+        "capacity_pct": 56,
+        "threshold": 0.08972,
+        "calls_test": 11089,
+        "readmissions_caught_test": 1655,
+        "caught_per_100_calls": 14.92,
+        "recall": 0.74684
+      },
+      {
+        "capacity_pct": 57,
+        "threshold": 0.08835,
+        "calls_test": 11287,
+        "readmissions_caught_test": 1670,
+        "caught_per_100_calls": 14.8,
+        "recall": 0.75361
+      },
+      {
+        "capacity_pct": 58,
+        "threshold": 0.08708,
+        "calls_test": 11485,
+        "readmissions_caught_test": 1686,
+        "caught_per_100_calls": 14.68,
+        "recall": 0.76083
+      },
+      {
+        "capacity_pct": 59,
+        "threshold": 0.08569,
+        "calls_test": 11683,
+        "readmissions_caught_test": 1704,
+        "caught_per_100_calls": 14.59,
+        "recall": 0.76895
+      },
+      {
+        "capacity_pct": 60,
+        "threshold": 0.08453,
+        "calls_test": 11881,
+        "readmissions_caught_test": 1720,
+        "caught_per_100_calls": 14.48,
+        "recall": 0.77617
+      },
+      {
+        "capacity_pct": 61,
+        "threshold": 0.08323,
+        "calls_test": 12079,
+        "readmissions_caught_test": 1737,
+        "caught_per_100_calls": 14.38,
+        "recall": 0.78384
+      },
+      {
+        "capacity_pct": 62,
+        "threshold": 0.08205,
+        "calls_test": 12277,
+        "readmissions_caught_test": 1754,
+        "caught_per_100_calls": 14.29,
+        "recall": 0.79152
+      },
+      {
+        "capacity_pct": 63,
+        "threshold": 0.08073,
+        "calls_test": 12475,
+        "readmissions_caught_test": 1769,
+        "caught_per_100_calls": 14.18,
+        "recall": 0.79829
+      },
+      {
+        "capacity_pct": 64,
+        "threshold": 0.07948,
+        "calls_test": 12673,
+        "readmissions_caught_test": 1784,
+        "caught_per_100_calls": 14.08,
+        "recall": 0.80505
+      },
+      {
+        "capacity_pct": 65,
+        "threshold": 0.0783,
+        "calls_test": 12871,
+        "readmissions_caught_test": 1802,
+        "caught_per_100_calls": 14.0,
+        "recall": 0.81318
+      },
+      {
+        "capacity_pct": 66,
+        "threshold": 0.07712,
+        "calls_test": 13069,
+        "readmissions_caught_test": 1822,
+        "caught_per_100_calls": 13.94,
+        "recall": 0.8222
+      },
+      {
+        "capacity_pct": 67,
+        "threshold": 0.07596,
+        "calls_test": 13267,
+        "readmissions_caught_test": 1837,
+        "caught_per_100_calls": 13.85,
+        "recall": 0.82897
+      },
+      {
+        "capacity_pct": 68,
+        "threshold": 0.07489,
+        "calls_test": 13465,
+        "readmissions_caught_test": 1853,
+        "caught_per_100_calls": 13.76,
+        "recall": 0.83619
+      },
+      {
+        "capacity_pct": 69,
+        "threshold": 0.07382,
+        "calls_test": 13663,
+        "readmissions_caught_test": 1865,
+        "caught_per_100_calls": 13.65,
+        "recall": 0.84161
+      },
+      {
+        "capacity_pct": 70,
+        "threshold": 0.07274,
+        "calls_test": 13861,
+        "readmissions_caught_test": 1879,
+        "caught_per_100_calls": 13.56,
+        "recall": 0.84792
+      },
+      {
+        "capacity_pct": 71,
+        "threshold": 0.07168,
+        "calls_test": 14059,
+        "readmissions_caught_test": 1891,
+        "caught_per_100_calls": 13.45,
+        "recall": 0.85334
+      },
+      {
+        "capacity_pct": 72,
+        "threshold": 0.07066,
+        "calls_test": 14257,
+        "readmissions_caught_test": 1902,
+        "caught_per_100_calls": 13.34,
+        "recall": 0.8583
+      },
+      {
+        "capacity_pct": 73,
+        "threshold": 0.06975,
+        "calls_test": 14455,
+        "readmissions_caught_test": 1915,
+        "caught_per_100_calls": 13.25,
+        "recall": 0.86417
+      },
+      {
+        "capacity_pct": 74,
+        "threshold": 0.06868,
+        "calls_test": 14653,
+        "readmissions_caught_test": 1932,
+        "caught_per_100_calls": 13.19,
+        "recall": 0.87184
+      },
+      {
+        "capacity_pct": 75,
+        "threshold": 0.0676,
+        "calls_test": 14852,
+        "readmissions_caught_test": 1947,
+        "caught_per_100_calls": 13.11,
+        "recall": 0.87861
+      },
+      {
+        "capacity_pct": 76,
+        "threshold": 0.06653,
+        "calls_test": 15050,
+        "readmissions_caught_test": 1967,
+        "caught_per_100_calls": 13.07,
+        "recall": 0.88764
+      },
+      {
+        "capacity_pct": 77,
+        "threshold": 0.06544,
+        "calls_test": 15248,
+        "readmissions_caught_test": 1976,
+        "caught_per_100_calls": 12.96,
+        "recall": 0.8917
+      },
+      {
+        "capacity_pct": 78,
+        "threshold": 0.06457,
+        "calls_test": 15446,
+        "readmissions_caught_test": 1989,
+        "caught_per_100_calls": 12.88,
+        "recall": 0.89756
+      },
+      {
+        "capacity_pct": 79,
+        "threshold": 0.06355,
+        "calls_test": 15644,
+        "readmissions_caught_test": 2002,
+        "caught_per_100_calls": 12.8,
+        "recall": 0.90343
+      },
+      {
+        "capacity_pct": 80,
+        "threshold": 0.06256,
+        "calls_test": 15842,
+        "readmissions_caught_test": 2014,
+        "caught_per_100_calls": 12.71,
+        "recall": 0.90884
+      },
+      {
+        "capacity_pct": 81,
+        "threshold": 0.06164,
+        "calls_test": 16040,
+        "readmissions_caught_test": 2023,
+        "caught_per_100_calls": 12.61,
+        "recall": 0.91291
+      },
+      {
+        "capacity_pct": 82,
+        "threshold": 0.06056,
+        "calls_test": 16238,
+        "readmissions_caught_test": 2037,
+        "caught_per_100_calls": 12.54,
+        "recall": 0.91922
+      },
+      {
+        "capacity_pct": 83,
+        "threshold": 0.05949,
+        "calls_test": 16436,
+        "readmissions_caught_test": 2050,
+        "caught_per_100_calls": 12.47,
+        "recall": 0.92509
+      },
+      {
+        "capacity_pct": 84,
+        "threshold": 0.05848,
+        "calls_test": 16634,
+        "readmissions_caught_test": 2064,
+        "caught_per_100_calls": 12.41,
+        "recall": 0.93141
+      },
+      {
+        "capacity_pct": 85,
+        "threshold": 0.0574,
+        "calls_test": 16832,
+        "readmissions_caught_test": 2073,
+        "caught_per_100_calls": 12.32,
+        "recall": 0.93547
+      },
+      {
+        "capacity_pct": 86,
+        "threshold": 0.0564,
+        "calls_test": 17030,
+        "readmissions_caught_test": 2086,
+        "caught_per_100_calls": 12.25,
+        "recall": 0.94134
+      },
+      {
+        "capacity_pct": 87,
+        "threshold": 0.05542,
+        "calls_test": 17228,
+        "readmissions_caught_test": 2093,
+        "caught_per_100_calls": 12.15,
+        "recall": 0.94449
+      },
+      {
+        "capacity_pct": 88,
+        "threshold": 0.05444,
+        "calls_test": 17426,
+        "readmissions_caught_test": 2106,
+        "caught_per_100_calls": 12.09,
+        "recall": 0.95036
+      },
+      {
+        "capacity_pct": 89,
+        "threshold": 0.05339,
+        "calls_test": 17624,
+        "readmissions_caught_test": 2121,
+        "caught_per_100_calls": 12.03,
+        "recall": 0.95713
+      },
+      {
+        "capacity_pct": 90,
+        "threshold": 0.0524,
+        "calls_test": 17822,
+        "readmissions_caught_test": 2134,
+        "caught_per_100_calls": 11.97,
+        "recall": 0.963
+      },
+      {
+        "capacity_pct": 91,
+        "threshold": 0.05124,
+        "calls_test": 18020,
+        "readmissions_caught_test": 2144,
+        "caught_per_100_calls": 11.9,
+        "recall": 0.96751
+      },
+      {
+        "capacity_pct": 92,
+        "threshold": 0.05017,
+        "calls_test": 18218,
+        "readmissions_caught_test": 2155,
+        "caught_per_100_calls": 11.83,
+        "recall": 0.97247
+      },
+      {
+        "capacity_pct": 93,
+        "threshold": 0.04884,
+        "calls_test": 18416,
+        "readmissions_caught_test": 2162,
+        "caught_per_100_calls": 11.74,
+        "recall": 0.97563
+      },
+      {
+        "capacity_pct": 94,
+        "threshold": 0.04757,
+        "calls_test": 18614,
+        "readmissions_caught_test": 2173,
+        "caught_per_100_calls": 11.67,
+        "recall": 0.9806
+      },
+      {
+        "capacity_pct": 95,
+        "threshold": 0.04618,
+        "calls_test": 18812,
+        "readmissions_caught_test": 2183,
+        "caught_per_100_calls": 11.6,
+        "recall": 0.98511
+      },
+      {
+        "capacity_pct": 96,
+        "threshold": 0.04433,
+        "calls_test": 19010,
+        "readmissions_caught_test": 2186,
+        "caught_per_100_calls": 11.5,
+        "recall": 0.98646
+      },
+      {
+        "capacity_pct": 97,
+        "threshold": 0.04233,
+        "calls_test": 19208,
+        "readmissions_caught_test": 2197,
+        "caught_per_100_calls": 11.44,
+        "recall": 0.99143
+      },
+      {
+        "capacity_pct": 98,
+        "threshold": 0.03934,
+        "calls_test": 19406,
+        "readmissions_caught_test": 2204,
+        "caught_per_100_calls": 11.36,
+        "recall": 0.99458
+      },
+      {
+        "capacity_pct": 99,
+        "threshold": 0.03504,
+        "calls_test": 19604,
+        "readmissions_caught_test": 2210,
+        "caught_per_100_calls": 11.27,
+        "recall": 0.99729
+      },
+      {
+        "capacity_pct": 100,
+        "threshold": 0.01857,
+        "calls_test": 19802,
+        "readmissions_caught_test": 2216,
+        "caught_per_100_calls": 11.19,
+        "recall": 1.0
+      }
+    ]
+  },
+  "simulator": {
+    "defaults": {
+      "number_inpatient": 0,
+      "number_emergency": 0,
+      "number_outpatient": 0,
+      "time_in_hospital": 4,
+      "number_diagnoses": 8,
+      "num_medications": 15,
+      "num_lab_procedures": 44,
+      "num_procedures": 1,
+      "age_band": "60-69",
+      "gender": "Female",
+      "discharge_group": "Discharged to Home",
+      "diag_1_group": "Circulatory",
+      "admission_type_group": "Emergency",
+      "insulin": "No",
+      "diabetesMed": "Yes"
+    },
+    "options": {
+      "age_band": [
+        "Under 40",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70-79",
+        "80+"
+      ],
+      "gender": [
+        "Female",
+        "Male"
+      ],
+      "discharge_group": [
+        "Discharged to Home",
+        "Home Health Service",
+        "Skilled Nursing / ICF",
+        "Rehab / Inpatient Transfer",
+        "Left AMA",
+        "Other / Unknown"
+      ],
+      "diag_1_group": [
+        "Diabetes",
+        "Injury",
+        "Other",
+        "Circulatory",
+        "Genitourinary",
+        "Neoplasms",
+        "Digestive",
+        "Respiratory",
+        "Musculoskeletal"
+      ],
+      "admission_type_group": [
+        "Emergency",
+        "Urgent",
+        "Elective",
+        "Other / Unknown"
+      ],
+      "insulin": [
+        "No",
+        "Steady",
+        "Up",
+        "Down"
+      ],
+      "diabetesMed": [
+        "Yes",
+        "No"
+      ]
+    },
+    "presets": [
+      {
+        "name": "Routine Home Discharge",
+        "values": {
+          "number_inpatient": 0,
+          "number_emergency": 0,
+          "number_outpatient": 0,
+          "time_in_hospital": 2,
+          "number_diagnoses": 5,
+          "num_medications": 11,
+          "num_lab_procedures": 44,
+          "num_procedures": 1,
+          "age_band": "50-59",
+          "gender": "Female",
+          "discharge_group": "Discharged to Home",
+          "diag_1_group": "Respiratory",
+          "admission_type_group": "Emergency",
+          "insulin": "No",
+          "diabetesMed": "Yes"
+        }
+      },
+      {
+        "name": "Post-SNF Cardiac Stay",
+        "values": {
+          "number_inpatient": 1,
+          "number_emergency": 1,
+          "number_outpatient": 0,
+          "time_in_hospital": 6,
+          "number_diagnoses": 9,
+          "num_medications": 19,
+          "num_lab_procedures": 44,
+          "num_procedures": 1,
+          "age_band": "70-79",
+          "gender": "Female",
+          "discharge_group": "Skilled Nursing / ICF",
+          "diag_1_group": "Circulatory",
+          "admission_type_group": "Emergency",
+          "insulin": "Steady",
+          "diabetesMed": "Yes"
+        }
+      },
+      {
+        "name": "High-Risk Repeat Inpatient",
+        "values": {
+          "number_inpatient": 4,
+          "number_emergency": 2,
+          "number_outpatient": 0,
+          "time_in_hospital": 8,
+          "number_diagnoses": 9,
+          "num_medications": 22,
+          "num_lab_procedures": 44,
+          "num_procedures": 1,
+          "age_band": "70-79",
+          "gender": "Female",
+          "discharge_group": "Rehab / Inpatient Transfer",
+          "diag_1_group": "Diabetes",
+          "admission_type_group": "Emergency",
+          "insulin": "Up",
+          "diabetesMed": "Yes"
+        }
+      }
+    ]
+  }
+}

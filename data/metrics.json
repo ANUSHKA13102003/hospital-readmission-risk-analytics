@@ -1,0 +1,198 @@
+{
+  "selected_model": "HistGradientBoostingClassifier",
+  "selection_rule": "Ship HistGradientBoosting only if test PR-AUC beats Logistic Regression by >= 0.01; otherwise ship Logistic Regression.",
+  "selection_rationale": "HistGradientBoosting beat Logistic Regression PR-AUC by +0.0122 (>= 0.0100 rule), so we ship HistGradientBoosting.",
+  "split": {
+    "strategy": "GroupShuffleSplit by patient_nbr (80% train / 20% test)",
+    "train_encounters": 79541,
+    "test_encounters": 19802,
+    "train_patients": 55992,
+    "test_patients": 13998,
+    "patient_overlap": 0
+  },
+  "model_comparison": [
+    {
+      "model": "Logistic Regression",
+      "roc_auc": 0.6585,
+      "pr_auc": 0.208,
+      "top20_precision": 0.2108
+    },
+    {
+      "model": "HistGradientBoosting",
+      "roc_auc": 0.6622,
+      "pr_auc": 0.2201,
+      "top20_precision": 0.2116
+    }
+  ],
+  "headline_metrics": {
+    "roc_auc": 0.6622,
+    "pr_auc": 0.2201,
+    "top20_precision": 0.2116,
+    "top20_recall": 0.3782,
+    "top20_threshold": 0.1527,
+    "brier_score": 0.095,
+    "baseline_rate": 0.1119
+  },
+  "calibration": [
+    {
+      "decile": 1,
+      "mean_predicted": 0.0444,
+      "observed_rate": 0.0414,
+      "encounters": 1981
+    },
+    {
+      "decile": 2,
+      "mean_predicted": 0.0575,
+      "observed_rate": 0.0606,
+      "encounters": 1980
+    },
+    {
+      "decile": 3,
+      "mean_predicted": 0.0676,
+      "observed_rate": 0.0682,
+      "encounters": 1980
+    },
+    {
+      "decile": 4,
+      "mean_predicted": 0.0784,
+      "observed_rate": 0.0803,
+      "encounters": 1979
+    },
+    {
+      "decile": 5,
+      "mean_predicted": 0.0913,
+      "observed_rate": 0.0834,
+      "encounters": 1981
+    },
+    {
+      "decile": 6,
+      "mean_predicted": 0.1058,
+      "observed_rate": 0.1076,
+      "encounters": 1980
+    },
+    {
+      "decile": 7,
+      "mean_predicted": 0.1201,
+      "observed_rate": 0.1177,
+      "encounters": 1980
+    },
+    {
+      "decile": 8,
+      "mean_predicted": 0.1385,
+      "observed_rate": 0.1369,
+      "encounters": 1980
+    },
+    {
+      "decile": 9,
+      "mean_predicted": 0.1714,
+      "observed_rate": 0.1616,
+      "encounters": 1980
+    },
+    {
+      "decile": 10,
+      "mean_predicted": 0.2633,
+      "observed_rate": 0.2615,
+      "encounters": 1981
+    }
+  ],
+  "subgroup_performance": [
+    {
+      "Dimension": "Age Band",
+      "Group": "Under 40",
+      "Encounters": 1284,
+      "Observed Rate (%)": 11.45,
+      "Mean Predicted (%)": 12.16,
+      "ROC-AUC": 0.7736,
+      "PR-AUC": 0.3879,
+      "Precision >= Top-20% Cutoff (%)": 31.77
+    },
+    {
+      "Dimension": "Age Band",
+      "Group": "40-49",
+      "Encounters": 1909,
+      "Observed Rate (%)": 10.58,
+      "Mean Predicted (%)": 10.6,
+      "ROC-AUC": 0.6517,
+      "PR-AUC": 0.2022,
+      "Precision >= Top-20% Cutoff (%)": 19.37
+    },
+    {
+      "Dimension": "Age Band",
+      "Group": "50-59",
+      "Encounters": 3469,
+      "Observed Rate (%)": 10.26,
+      "Mean Predicted (%)": 9.76,
+      "ROC-AUC": 0.7038,
+      "PR-AUC": 0.2411,
+      "Precision >= Top-20% Cutoff (%)": 24.73
+    },
+    {
+      "Dimension": "Age Band",
+      "Group": "60-69",
+      "Encounters": 4266,
+      "Observed Rate (%)": 10.88,
+      "Mean Predicted (%)": 11.05,
+      "ROC-AUC": 0.6397,
+      "PR-AUC": 0.188,
+      "Precision >= Top-20% Cutoff (%)": 19.68
+    },
+    {
+      "Dimension": "Age Band",
+      "Group": "70-79",
+      "Encounters": 5040,
+      "Observed Rate (%)": 11.65,
+      "Mean Predicted (%)": 12.06,
+      "ROC-AUC": 0.6419,
+      "PR-AUC": 0.2076,
+      "Precision >= Top-20% Cutoff (%)": 19.38
+    },
+    {
+      "Dimension": "Age Band",
+      "Group": "80+",
+      "Encounters": 3834,
+      "Observed Rate (%)": 12.0,
+      "Mean Predicted (%)": 12.46,
+      "ROC-AUC": 0.6213,
+      "PR-AUC": 0.1951,
+      "Precision >= Top-20% Cutoff (%)": 19.83
+    },
+    {
+      "Dimension": "Gender",
+      "Group": "Female",
+      "Encounters": 10645,
+      "Observed Rate (%)": 11.16,
+      "Mean Predicted (%)": 11.65,
+      "ROC-AUC": 0.6684,
+      "PR-AUC": 0.2278,
+      "Precision >= Top-20% Cutoff (%)": 21.35
+    },
+    {
+      "Dimension": "Gender",
+      "Group": "Male",
+      "Encounters": 9157,
+      "Observed Rate (%)": 11.23,
+      "Mean Predicted (%)": 11.07,
+      "ROC-AUC": 0.6552,
+      "PR-AUC": 0.2114,
+      "Precision >= Top-20% Cutoff (%)": 20.9
+    }
+  ],
+  "threshold_decision": {
+    "optimal_threshold": 0.125,
+    "call_share": 0.3172,
+    "caught_per_100_calls": 18.4,
+    "recall_at_optimal": 0.5203,
+    "net_savings_test": 662175,
+    "net_savings_full_cohort": 3322010,
+    "default_05_calls_test": 55,
+    "default_05_caught_per_100_calls": 60.0,
+    "default_05_net_savings_test": 47025,
+    "default_05_net_savings_full_cohort": 235916
+  },
+  "limitations": [
+    "Historical 1999\u20132008 encounters across 130 US hospitals; care protocols and coding (ICD-9) have evolved.",
+    "Restricted to inpatient diabetic encounters lasting 1 to 14 days; does not generalize to all hospital admissions.",
+    "Lacks social determinants of health, outpatient pharmacy fill adherence, and post-discharge vitals.",
+    "Financial figures rely on adjustable cost and intervention-effectiveness assumptions\u2014educational only, not for clinical use."
+  ]
+}
