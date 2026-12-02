@@ -365,9 +365,10 @@
       document.getElementById('calc-avoided-cost').textContent = fmtCurrency(avoidedCostCohort);
 
       const diffVs05 = netCohort - net05Cohort;
+      const callShare05Pct = ((100 * td.default_05_calls_test) / curve.test_encounters).toFixed(2);
       document.getElementById('calc-footnote').textContent =
         diffVs05 >= 0
-          ? `Scenario comparison vs. naive 0.50 cutoff: at 0.50, only 0.28% of discharges get called (${fmtCurrency(net05Cohort)} net), leaving ${fmtCompactCurrency(diffVs05)} on the table under these assumptions.`
+          ? `Scenario comparison vs. naive 0.50 cutoff: at 0.50, only ${callShare05Pct}% of discharges get called (${fmtCurrency(net05Cohort)} net), leaving ${fmtCompactCurrency(diffVs05)} on the table under these assumptions.`
           : `At this call capacity, estimated outreach cost exceeds avoided readmission cost under current assumptions—reduce capacity or call cost to restore a positive net scenario.`;
     };
 
