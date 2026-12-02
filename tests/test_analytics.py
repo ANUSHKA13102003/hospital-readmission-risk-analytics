@@ -110,6 +110,11 @@ class TestArtifactsAndValidation(unittest.TestCase):
         self.assertGreater(pred["risk_percent"], 0.0)
         self.assertEqual(len(pred["top_drivers"]), 3)
 
+    def test_static_cache_busting_present(self):
+        html = (BASE_DIR / "static" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("/static/style.css?v=", html)
+        self.assertIn("/static/script.js?v=", html)
+
 
 class TestSQLMatchesPython(unittest.TestCase):
     def test_analysis_sql_matches_exported_summary(self):

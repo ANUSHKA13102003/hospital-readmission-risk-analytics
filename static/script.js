@@ -261,15 +261,11 @@
     };
 
     try {
-      const resp = await fetch('/api/predict', {
+      const data = await fetchJsonWithRetry('/api/predict', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
-      });
-      if (!resp.ok) {
-        throw new Error(`HTTP ${resp.status}`);
-      }
-      const data = await resp.json();
+      }, 2, 700);
       if (reqSeq !== predSeq) return;
 
       document.getElementById('pred-score').textContent = `${data.risk_percent.toFixed(1)}%`;
@@ -725,14 +721,37 @@
     }
   }
 
+  async function fetchJsonWithRetry(url, options = {}, retries = 3, delayMs = 1000) {
+    let lastErr = null;
+    for (let attempt = 0; attempt <= retries; attempt += 1) {
+      try {
+        const resp = await fetch(url, { cache: 'no-store', ...options });
+        if (resp.ok) {
+          return await resp.json();
+        }
+        lastErr = new Error(`${url} returned HTTP ${resp.status}`);
+        // Retry only on transient server/gateway errors (e.g., Render cold-start 502/503/504)
+        if (resp.status < 500 && resp.status !== 429) {
+          throw lastErr;
+        }
+      } catch (err) {
+        lastErr = err;
+      }
+      if (attempt < retries) {
+        await new Promise((resolve) => setTimeout(resolve, delayMs * (attempt + 1)));
+      }
+    }
+    throw lastErr || new Error(`Failed to fetch ${url}`);
+  }
+
   async function init() {
     try {
-      const [sumRes, metRes] = await Promise.all([fetch('/api/summary'), fetch('/api/metrics')]);
-      if (!sumRes.ok || !metRes.ok) {
-        throw new Error(`Startup fetch failed (${sumRes.status}/${metRes.status})`);
-      }
-      summaryData = await sumRes.json();
-      metricsData = await metRes.json();
+      const [sumData, metData] = await Promise.all([
+        fetchJsonWithRetry('/api/summary'),
+        fetchJsonWithRetry('/api/metrics'),
+      ]);
+      summaryData = sumData;
+      metricsData = metData;
 
       renderHeaderKpis();
       populateDiagnosisFilter();
@@ -744,7 +763,8 @@
       renderModelCard();
       renderBusinessInsights();
       await runPrediction();
-    } catch (_err) {
+    } catch (err) {
+      console.error('Dashboard initialization failed:', err);
       document.getElementById('kpi-rate-note').textContent = 'Failed to load dashboard data.';
       const tierEl = document.getElementById('pred-tier');
       tierEl.textContent = 'Load failed — click to retry';
