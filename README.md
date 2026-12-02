@@ -42,7 +42,7 @@ This end-to-end **healthcare analytics** project answers two operational questio
 ---
 
 ## 4. Business Analytics Using SQL (`analysis.sql`)
-All cohort metrics are reproducible in standalone, commented DuckDB SQL ([`analysis.sql`](analysis.sql)) using CTEs, `CASE WHEN`, `GROUP BY`, `LEFT JOIN`, and window functions (`SUM() OVER()`, `LAG()`, `ROW_NUMBER()`):
+All cohort metrics are organized in commented DuckDB SQL ([`analysis.sql`](analysis.sql)) using CTEs, `CASE WHEN`, `GROUP BY`, `LEFT JOIN`, and window functions (`SUM() OVER()`, `LAG()`, `ROW_NUMBER()`). To execute `analysis.sql`, first load `data/raw/diabetic_data.csv` and `data/raw/IDS_mapping.csv` into DuckDB tables `raw_encounters`, `encounters_clean`, and `discharge_disposition_lookup` (automated in [`analysis.ipynb`](analysis.ipynb) and [`tests/test_analytics.py`](tests/test_analytics.py)):
 
 - **Prior inpatient visits (strongest risk signal):** Patients with **4+ prior inpatient stays** return **31.36%** of the time (`n = 3,543`) versus **8.59%** with **0 prior stays** (`n = 66,245`) — a **3.65x** relative risk. Although 4+ prior-stay patients represent just **3.6%** of discharges, they account for **9.8%** of all 30-day readmissions.
 - **Discharge disposition:** **Rehab / Inpatient Transfer** (**20.85%**, `1.83x` lift) and **Skilled Nursing / ICF** (**14.68%**, `1.29x` lift) return far more often than routine **Home** discharges (**9.30%**), together driving **30.1%** of all readmissions.
@@ -82,9 +82,9 @@ Evaluated strictly on untouched held-out evaluation predictions (`n = 19,802` en
 ## 7. Financial Impact Assumptions (Scenario-Based Estimates)
 All financial numbers are **scenario-based estimates** driven by adjustable sliders in the dashboard—never experimentally proven hospital savings:
 - **Default assumptions:** `$15,000` per readmission, `$225` per follow-up call, `12%` preventable readmission share among reached patients (`$1,800` expected avoided cost per true readmission reached).
-- **Scenario output at the validation-selected `11.5%` cutoff (~40.2% capacity):**
-  - On the untouched test set (`n = 19,802`): `7,960` calls, `1,356` readmissions reached (`17.0` per 100 calls), `$649,575` estimated net savings (`$3.26M` scaled across the `99,343`-stay cohort).
-  - **Break-even preventability rate:** **8.8%** — outreach remains net-positive in this scenario as long as follow-up calls prevent at least `8.8%` of reached readmissions.
+- **Scenario output at the validation-selected `11.5%` cutoff (~40.2% capacity; cost-optimal only under the default `$15k / $225 / 12%` assumptions):**
+  - On the untouched test set (`n = 19,802`): `7,961` calls, `1,356` readmissions reached (`17.0` per 100 calls), `$649,575` estimated net savings (`$3.26M` scaled across the `99,343`-stay cohort).
+  - **Break-even preventability rate:** **8.8%** (`8.81%`) — outreach remains net-positive in this scenario as long as follow-up calls prevent at least `8.8%` of reached readmissions.
 
 ---
 
@@ -96,7 +96,7 @@ uvicorn app:app --reload
 - Dashboard: `http://127.0.0.1:8000`
 - Interactive API Docs (Swagger UI): `http://127.0.0.1:8000/docs`
 - Full narrative notebook: [`analysis.ipynb`](analysis.ipynb)
-- Standalone DuckDB SQL: [`analysis.sql`](analysis.sql)
+- Organized DuckDB SQL queries (run against tables created by `analysis.ipynb` / `tests/test_analytics.py`): [`analysis.sql`](analysis.sql)
 
 Run the automated validation test suite (verifies SQL-vs-JSON consistency, financial formulas & break-even math, zero patient overlap, calling capacity monotonicity, and FastAPI endpoints):
 ```bash

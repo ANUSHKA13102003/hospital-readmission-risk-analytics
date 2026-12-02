@@ -8,16 +8,26 @@
 
   const fmtInt = (n) => Number(n).toLocaleString('en-US');
   const fmtCurrency = (n) => {
-    const sign = n < 0 ? '-' : '';
-    const abs = Math.abs(Math.round(n));
+    const rounded = Math.round(n);
+    const sign = rounded < 0 ? '-' : '';
+    const abs = Math.abs(rounded);
     return `${sign}$${abs.toLocaleString('en-US')}`;
   };
   const fmtCompactCurrency = (n) => {
     const abs = Math.abs(n);
-    const sign = n < 0 ? '-' : '';
-    if (abs >= 1e6) return `${sign}$${(abs / 1e6).toFixed(2)}M`;
-    if (abs >= 1e3) return `${sign}$${Math.round(abs / 1e3)}k`;
-    return `${sign}$${Math.round(abs)}`;
+    if (abs >= 1e6) {
+      const scaled = (abs / 1e6).toFixed(2);
+      const sign = n < 0 && Number(scaled) > 0 ? '-' : '';
+      return `${sign}$${scaled}M`;
+    }
+    if (abs >= 1e3) {
+      const scaled = Math.round(abs / 1e3);
+      const sign = n < 0 && scaled > 0 ? '-' : '';
+      return `${sign}$${scaled}k`;
+    }
+    const rounded = Math.round(n);
+    const sign = rounded < 0 ? '-' : '';
+    return `${sign}$${Math.abs(rounded)}`;
   };
 
   function tealScale(ratePct) {
@@ -366,10 +376,17 @@
 
       const diffVs05 = netCohort - net05Cohort;
       const callShare05Pct = ((100 * td.default_05_calls_test) / curve.test_encounters).toFixed(2);
-      document.getElementById('calc-footnote').textContent =
-        diffVs05 >= 0
-          ? `Scenario comparison vs. naive 0.50 cutoff: at 0.50, only ${callShare05Pct}% of discharges get called (${fmtCurrency(net05Cohort)} net), leaving ${fmtCompactCurrency(diffVs05)} on the table under these assumptions.`
-          : `At this call capacity, estimated outreach cost exceeds avoided readmission cost under current assumptions—reduce capacity or call cost to restore a positive net scenario.`;
+      const footnoteEl = document.getElementById('calc-footnote');
+      if (netCohort < 0) {
+        footnoteEl.textContent =
+          `At this call capacity, estimated outreach cost exceeds avoided readmission cost (${fmtCurrency(netCohort)} net)—reduce capacity, lower call cost, or require higher preventability to break even.`;
+      } else if (diffVs05 >= 0) {
+        footnoteEl.textContent =
+          `Scenario comparison vs. naive 0.50 cutoff: at 0.50, only ${callShare05Pct}% of discharges get called (${fmtCurrency(net05Cohort)} net), leaving ${fmtCompactCurrency(diffVs05)} on the table under these assumptions.`;
+      } else {
+        footnoteEl.textContent =
+          `Net positive (${fmtCurrency(netCohort)}), though ${fmtCompactCurrency(Math.abs(diffVs05))} below the naive 0.50 cutoff (${fmtCurrency(net05Cohort)} net) under these assumptions.`;
+      }
     };
 
     for (const s of [rSlider, cSlider, pSlider]) {

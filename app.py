@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 import joblib
 import pandas as pd
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
@@ -79,6 +79,15 @@ class FinancialScenarioRequest(BaseModel):
     call_cost_usd: float = Field(default=225.0, ge=0)
     preventable_share: float = Field(default=0.12, ge=0.0, le=1.0)
 
+    @model_validator(mode="after")
+    def validate_reached_within_contacted(self) -> "FinancialScenarioRequest":
+        if self.actual_readmissions_reached > self.patients_contacted:
+            raise ValueError(
+                "actual_readmissions_reached cannot exceed patients_contacted "
+                "(each contacted discharge can have at most one 30-day readmission)."
+            )
+        return self
+
 
 def calculate_financial_scenario(
     patients_contacted: int,
@@ -88,6 +97,11 @@ def calculate_financial_scenario(
     preventable_share: float = 0.12,
 ) -> dict[str, Any]:
     """Compute transparent scenario-based financial impact and break-even preventability rate."""
+    if actual_readmissions_reached > patients_contacted:
+        raise ValueError(
+            "actual_readmissions_reached cannot exceed patients_contacted "
+            "(each contacted discharge can have at most one 30-day readmission)."
+        )
     total_calling_cost = patients_contacted * call_cost_usd
     expected_avoided_readmissions = actual_readmissions_reached * preventable_share
     expected_avoided_cost = expected_avoided_readmissions * readmission_cost_usd

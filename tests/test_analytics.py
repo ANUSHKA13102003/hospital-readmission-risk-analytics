@@ -45,6 +45,18 @@ class TestFinancialCalculator(unittest.TestCase):
         self.assertEqual(res["estimated_net_savings"], -11250.0)
         self.assertIsNone(res["break_even_preventable_rate"])
 
+    def test_readmissions_reached_cannot_exceed_patients_contacted(self):
+        with self.assertRaises(ValueError):
+            app_module.calculate_financial_scenario(
+                patients_contacted=100,
+                actual_readmissions_reached=101,
+            )
+        with self.assertRaises(ValueError):
+            app_module.FinancialScenarioRequest(
+                patients_contacted=100,
+                actual_readmissions_reached=101,
+            )
+
 
 class TestArtifactsAndValidation(unittest.TestCase):
     @classmethod

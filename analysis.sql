@@ -8,6 +8,10 @@
 --   patients cannot be readmitted.
 -- Denominator integrity: every query runs on the cleaned encounter-level table
 --   `encounters_clean` (1 row = 1 eligible inpatient discharge, 99,343 rows).
+-- Prerequisites: these queries expect DuckDB tables `raw_encounters`,
+--   `encounters_clean`, and `discharge_disposition_lookup` to be created first
+--   from `data/raw/diabetic_data.csv` and `data/raw/IDS_mapping.csv` (see
+--   `analysis.ipynb` data-prep cells or `tests/test_analytics.py`).
 -- =============================================================================
 
 -- -----------------------------------------------------------------------------

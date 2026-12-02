@@ -2667,7 +2667,7 @@
       "title": "Post-acute care transfers carry up to 2.2x home-discharge risk",
       "metric": "20.85% Rehab \u00b7 14.68% SNF",
       "what_data_shows": "Rehab/inpatient transfers (20.85%) and Skilled Nursing/ICF discharges (14.68%) return far more often than routine Home discharges (9.30%), generating 30.1% of all 30-day readmissions.",
-      "why_it_matters": "Medication reconciliation gaps and delayed clinical handoffs between hospitals and post-acute facilities drive preventable early returns.",
+      "why_it_matters": "Operational hypothesis: medication reconciliation gaps and care-transition handoff delays between hospitals and post-acute facilities may contribute to early returns (not directly measured in this observational dataset).",
       "recommendation": "Standardize warm handoff calls with receiving SNF/rehab nursing teams within 48 hours of transfer, confirming high-risk diabetes and cardiac medication orders."
     },
     {
@@ -2682,7 +2682,7 @@
       "metric": "37.9% recall at 1.89x lift",
       "what_data_shows": "On untouched held-out test patients, contacting the top 20% highest-risk discharges captures 37.9% of all 30-day readmissions (21.19% prevalence, 1.89x baseline); expanding to top 40% reaches 60.9% at 1.52x lift.",
       "why_it_matters": "Staffing constraints limit how many patients nurses can call each week; risk-ranked queues roughly double readmission capture per 100 calls compared with unranked outreach.",
-      "recommendation": "Set weekly outreach targets by nurse capacity (Top 20% for lean teams, or up to the 11.5% cost-optimal cutoff when staffing allows) and treat the list as a prioritization queue, not a clinical guarantee."
+      "recommendation": "Set weekly outreach targets by nurse capacity (Top 20% for lean teams, or up to the validation-selected 11.5% risk cutoff\u2014~40.2% of discharges, cost-optimal only under the default $15k / $225 / 12% assumptions\u2014when staffing allows) and treat the list as a prioritization queue, not a clinical guarantee."
     }
   ],
   "decision_curve": {
