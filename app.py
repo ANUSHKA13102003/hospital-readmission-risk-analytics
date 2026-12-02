@@ -72,6 +72,42 @@ class PredictRequest(BaseModel):
         raise ValueError("diabetesMed must be boolean, 'Yes'/'No', or 1/0")
 
 
+class FinancialScenarioRequest(BaseModel):
+    patients_contacted: int = Field(ge=0)
+    actual_readmissions_reached: float = Field(ge=0)
+    readmission_cost_usd: float = Field(default=15000.0, gt=0)
+    call_cost_usd: float = Field(default=225.0, ge=0)
+    preventable_share: float = Field(default=0.12, ge=0.0, le=1.0)
+
+
+def calculate_financial_scenario(
+    patients_contacted: int,
+    actual_readmissions_reached: float,
+    readmission_cost_usd: float = 15000.0,
+    call_cost_usd: float = 225.0,
+    preventable_share: float = 0.12,
+) -> dict[str, Any]:
+    """Compute transparent scenario-based financial impact and break-even preventability rate."""
+    total_calling_cost = patients_contacted * call_cost_usd
+    expected_avoided_readmissions = actual_readmissions_reached * preventable_share
+    expected_avoided_cost = expected_avoided_readmissions * readmission_cost_usd
+    estimated_net_savings = expected_avoided_cost - total_calling_cost
+    gross_exposure = actual_readmissions_reached * readmission_cost_usd
+    break_even_rate = (total_calling_cost / gross_exposure) if gross_exposure > 0 else None
+
+    return {
+        "patients_contacted": int(patients_contacted),
+        "total_calling_cost": round(total_calling_cost, 2),
+        "expected_readmissions_reached": round(actual_readmissions_reached, 1),
+        "expected_avoided_readmissions": round(expected_avoided_readmissions, 1),
+        "expected_avoided_cost": round(expected_avoided_cost, 2),
+        "estimated_net_savings": round(estimated_net_savings, 2),
+        "break_even_preventable_rate": round(break_even_rate, 4) if break_even_rate is not None else None,
+        "break_even_preventable_pct": round(100.0 * break_even_rate, 2) if break_even_rate is not None else None,
+        "disclaimer": "Scenario-based estimate using adjustable assumptions, not experimentally proven hospital savings.",
+    }
+
+
 def _describe_feature(col: str, val: Any, vs_contrast: bool = False) -> str:
     if col == "number_inpatient":
         if val == 0:
@@ -168,6 +204,17 @@ def get_summary(request: Request) -> dict[str, Any]:
 @app.get("/api/metrics")
 def get_metrics(request: Request) -> dict[str, Any]:
     return request.app.state.metrics
+
+
+@app.post("/api/financial-impact")
+def compute_financial_impact(payload: FinancialScenarioRequest) -> dict[str, Any]:
+    return calculate_financial_scenario(
+        patients_contacted=payload.patients_contacted,
+        actual_readmissions_reached=payload.actual_readmissions_reached,
+        readmission_cost_usd=payload.readmission_cost_usd,
+        call_cost_usd=payload.call_cost_usd,
+        preventable_share=payload.preventable_share,
+    )
 
 
 @app.post("/api/predict")

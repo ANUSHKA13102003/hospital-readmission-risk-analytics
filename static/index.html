@@ -15,12 +15,12 @@
 </head>
 <body>
   <main class="page-shell">
-    <!-- Section A: Header & 3 KPI Cards -->
-    <header class="hero-section" aria-label="Dashboard Overview">
+    <!-- 1. Executive Business Overview -->
+    <header class="hero-section" aria-label="Executive Business Overview">
       <div class="hero-copy">
-        <span class="eyebrow-pill">Healthcare Analytics · UCI 130-US Hospitals Cohort</span>
+        <span class="eyebrow-pill">1 · Executive Business Overview · UCI 130-US Hospitals Cohort</span>
         <h1 class="hero-title">Hospital Readmission Risk Analytics</h1>
-        <p class="hero-subtitle">Which discharged patients will return within 30 days, and what is calling them first worth?</p>
+        <p class="hero-subtitle">Which discharged diabetic patients will return within 30 days, and what is calling them first worth?</p>
       </div>
 
       <div class="kpi-grid">
@@ -35,18 +35,19 @@
           <p class="kpi-note" id="kpi-encounters-note">Excluding hospice &amp; expired stays</p>
         </article>
         <article class="kpi-card">
-          <p class="kpi-label">Estimated Avoidable Cost (Assumption)</p>
+          <p class="kpi-label">Scenario Net Savings (Estimate)</p>
           <p class="kpi-value" id="kpi-savings">—</p>
-          <p class="kpi-note" id="kpi-savings-note">Assumption-based net savings at optimal cutoff</p>
+          <p class="kpi-note" id="kpi-savings-note">Assumption-based estimate at validation-selected cutoff</p>
         </article>
       </div>
     </header>
 
-    <!-- Section B: Where Risk Concentrates -->
+    <!-- 2. Patient Segmentation -->
     <section class="surface-card" aria-labelledby="heatmap-heading">
       <div class="heatmap-header">
         <div>
-          <h2 class="section-heading" id="heatmap-heading">Where risk concentrates</h2>
+          <span class="section-tag">2 · Patient Segmentation</span>
+          <h2 class="section-heading" id="heatmap-heading">Where readmission risk concentrates</h2>
           <p class="section-lead">30-day readmission rate (%) across patient age bands and prior inpatient visits in the past 12 months. Click any cell to score that cohort below.</p>
         </div>
         <div class="filter-control">
@@ -63,17 +64,39 @@
         <p class="heatmap-footnote" id="heatmap-footnote">Baseline 30-day readmission rate: —</p>
         <span class="heatmap-detail-pill" id="heatmap-hover-detail">Hover or click a cell to inspect cohort volume</span>
       </div>
+
+      <div class="subpanel">
+        <h3 class="subpanel-title">Highest-Risk Patient Segments (DuckDB SQL, minimum 150 encounters)</h3>
+        <div class="table-scroll">
+          <table class="fairness-table">
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Prior Stays</th>
+                <th scope="col">Discharge Setting</th>
+                <th scope="col">Age Band</th>
+                <th scope="col">Stays</th>
+                <th scope="col">30d Rate</th>
+                <th scope="col">Lift vs. Avg</th>
+                <th scope="col">Share of Returns</th>
+              </tr>
+            </thead>
+            <tbody id="top-segments-tbody"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
-    <!-- Section C: Try It (Simulator + Impact Calculator) -->
+    <!-- 3. Readmission Risk Prioritisation & 5. Financial Impact Calculator -->
     <section class="try-section" aria-labelledby="try-heading">
       <div>
-        <h2 class="section-heading" id="try-heading">Try it: Patient Risk Simulator &amp; Outreach Impact Calculator</h2>
-        <p class="section-lead">Score an individual discharge on the left, or test adjustable hospital cost and nurse call capacity assumptions on the right.</p>
+        <span class="section-tag">3 · Risk Prioritisation &amp; 5 · Financial Impact Calculator</span>
+        <h2 class="section-heading" id="try-heading">Individual Discharge Scoring &amp; Scenario Economics</h2>
+        <p class="section-lead">Score an individual discharge on the left, or test adjustable hospital cost and nurse call capacity scenarios on the right.</p>
       </div>
 
       <div class="try-grid">
-        <!-- Left: Discharge Risk Simulator -->
+        <!-- 3. Readmission Risk Prioritisation (Simulator) -->
         <div class="tool-card">
           <div>
             <h3 class="card-title">Discharge Risk Simulator</h3>
@@ -131,17 +154,17 @@
           </div>
         </div>
 
-        <!-- Right: Outreach Impact Calculator -->
+        <!-- 5. Financial Impact Calculator -->
         <div class="tool-card">
           <div>
-            <h3 class="card-title">Outreach Impact Calculator (Assumption-Based)</h3>
-            <p class="card-subtitle">All financial inputs below are adjustable planning assumptions—never clinical or accounting facts.</p>
+            <h3 class="card-title">Financial Impact Calculator (Scenario-Based Estimates)</h3>
+            <p class="card-subtitle">All financial outputs are scenario-based estimates from adjustable assumptions—not experimentally proven hospital savings.</p>
           </div>
 
           <div class="sliders-stack">
             <div class="slider-group">
               <div class="slider-label-row">
-                <label class="slider-label" for="calc-readm-cost">Cost of a 30-day readmission (assumption)</label>
+                <label class="slider-label" for="calc-readm-cost">Cost per readmission (assumption)</label>
                 <span class="slider-val" id="val-readm-cost">$15,000</span>
               </div>
               <input class="range-slider" type="range" id="calc-readm-cost" min="5000" max="30000" step="500" value="15000" />
@@ -149,7 +172,7 @@
 
             <div class="slider-group">
               <div class="slider-label-row">
-                <label class="slider-label" for="calc-call-cost">Cost of a nurse follow-up call bundle (assumption)</label>
+                <label class="slider-label" for="calc-call-cost">Cost per follow-up call (assumption)</label>
                 <span class="slider-val" id="val-call-cost">$225</span>
               </div>
               <input class="range-slider" type="range" id="calc-call-cost" min="25" max="500" step="25" value="225" />
@@ -157,43 +180,92 @@
 
             <div class="slider-group">
               <div class="slider-label-row">
-                <label class="slider-label" for="calc-prevent-pct">Preventable share when called (assumption)</label>
+                <label class="slider-label" for="calc-prevent-pct">Preventable readmission share (assumption)</label>
                 <span class="slider-val" id="val-prevent-pct">12%</span>
               </div>
-              <input class="range-slider" type="range" id="calc-prevent-pct" min="5" max="30" step="1" value="12" />
+              <input class="range-slider" type="range" id="calc-prevent-pct" min="2" max="30" step="1" value="12" />
             </div>
 
             <div class="slider-group">
               <div class="slider-label-row">
-                <label class="slider-label" for="calc-capacity-pct">Nurse call capacity (% highest-risk discharges called)</label>
-                <span class="slider-val" id="val-capacity-pct">32%</span>
+                <label class="slider-label" for="calc-capacity-pct">Nurse call capacity (% highest-risk discharges)</label>
+                <span class="slider-val" id="val-capacity-pct">40%</span>
               </div>
-              <input class="range-slider" type="range" id="calc-capacity-pct" min="5" max="100" step="1" value="32" />
+              <input class="range-slider" type="range" id="calc-capacity-pct" min="5" max="100" step="1" value="40" />
             </div>
           </div>
 
           <div class="impact-summary-box" aria-live="polite">
             <div class="impact-metrics-row">
               <div>
-                <p class="impact-stat-label">Readmissions Caught</p>
-                <p class="impact-stat-value" id="calc-caught">—</p>
-                <p class="impact-stat-sub" id="calc-caught-sub">—</p>
-              </div>
-              <div>
-                <p class="impact-stat-label">Net Cost Saved (Assumption)</p>
+                <p class="impact-stat-label">Estimated Net Savings (Scenario)</p>
                 <p class="impact-stat-value" id="calc-net-savings">—</p>
                 <p class="impact-stat-sub" id="calc-net-sub">—</p>
               </div>
+              <div>
+                <p class="impact-stat-label">Break-Even Preventability Rate</p>
+                <p class="impact-stat-value" id="calc-breakeven">—</p>
+                <p class="impact-stat-sub" id="calc-breakeven-sub">Minimum share prevented to cover call cost</p>
+              </div>
             </div>
+
+            <div class="finance-breakdown-grid">
+              <div class="finance-row"><span>Total patients contacted</span><strong id="calc-contacted">—</strong></div>
+              <div class="finance-row"><span>Total calling cost</span><strong id="calc-calling-cost">—</strong></div>
+              <div class="finance-row"><span>Expected readmissions reached</span><strong id="calc-caught">—</strong></div>
+              <div class="finance-row"><span>Expected avoided readmissions</span><strong id="calc-avoided-count">—</strong></div>
+              <div class="finance-row"><span>Expected avoided hospital costs</span><strong id="calc-avoided-cost">—</strong></div>
+            </div>
+
             <p class="impact-footnote" id="calc-footnote"></p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section D: Compact Model Card Block -->
+    <!-- 4. Calling Capacity Analysis -->
+    <section class="surface-card" aria-labelledby="capacity-heading">
+      <div>
+        <span class="section-tag">4 · Calling Capacity Analysis</span>
+        <h2 class="section-heading" id="capacity-heading">Nurse Staffing Trade-Off: Top 10%, 20%, 30%, and 40%</h2>
+        <p class="section-lead" id="capacity-note">Computed strictly on untouched held-out evaluation predictions. The highest-risk group is a prioritization list for care-management outreach, not a guaranteed list of patients who will be readmitted.</p>
+      </div>
+
+      <div class="model-body-grid">
+        <div class="subpanel">
+          <h3 class="subpanel-title">Recall (%) &amp; Lift vs. Baseline by Calling Capacity</h3>
+          <div class="chart-wrap">
+            <canvas id="capacity-canvas" aria-label="Calling capacity chart showing recall percentage and lift vs baseline"></canvas>
+          </div>
+          <p class="subpanel-caption">Held-out test set (n = 19,802; 11.19% test baseline rate). Higher capacity captures more readmissions with gradually declining precision/lift.</p>
+        </div>
+
+        <div class="subpanel">
+          <h3 class="subpanel-title">Held-Out Capacity Comparison Table (Test Set, $225/call assumption)</h3>
+          <div class="table-scroll">
+            <table class="fairness-table">
+              <thead>
+                <tr>
+                  <th scope="col">Tier</th>
+                  <th scope="col">Selected</th>
+                  <th scope="col">Captured</th>
+                  <th scope="col">Recall</th>
+                  <th scope="col">Precision</th>
+                  <th scope="col">Lift</th>
+                  <th scope="col">Est. Call Cost</th>
+                </tr>
+              </thead>
+              <tbody id="capacity-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Model Performance -->
     <section class="surface-card" aria-labelledby="model-card-heading">
       <div>
+        <span class="section-tag">6 · Model Performance</span>
         <h2 class="section-heading" id="model-card-heading">Model Card — <span id="mc-model-name">HistGradientBoostingClassifier</span></h2>
         <p class="section-lead" id="mc-rationale">Loading model selection details…</p>
       </div>
@@ -202,7 +274,7 @@
         <div class="metric-tile">
           <p class="metric-tile-label">ROC-AUC</p>
           <p class="metric-tile-score" id="mc-roc">—</p>
-          <p class="metric-tile-detail" id="mc-roc-sub">Held-out patient split</p>
+          <p class="metric-tile-detail" id="mc-roc-sub">Untouched 20% test set</p>
         </div>
         <div class="metric-tile">
           <p class="metric-tile-label">PR-AUC</p>
@@ -218,6 +290,28 @@
           <p class="metric-tile-label">Optimal Call Yield</p>
           <p class="metric-tile-score" id="mc-yield">—</p>
           <p class="metric-tile-detail" id="mc-yield-sub">Readmissions per 100 calls</p>
+        </div>
+      </div>
+
+      <div class="subpanel">
+        <h3 class="subpanel-title">Model Comparison on Same Untouched Held-Out Test Set (Thresholds Locked on Validation)</h3>
+        <div class="table-scroll">
+          <table class="fairness-table">
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">ROC-AUC</th>
+                <th scope="col">PR-AUC</th>
+                <th scope="col">Precision</th>
+                <th scope="col">Recall</th>
+                <th scope="col">F1</th>
+                <th scope="col">Recall@20%</th>
+                <th scope="col">Prec@20%</th>
+                <th scope="col">Brier</th>
+              </tr>
+            </thead>
+            <tbody id="model-compare-tbody"></tbody>
+          </table>
         </div>
       </div>
 
@@ -247,16 +341,34 @@
               <tbody id="fairness-tbody"></tbody>
             </table>
           </div>
+          <p class="subpanel-caption">Note: Similar ROC-AUC across age or gender groups does not prove clinical fairness.</p>
         </div>
-      </div>
-
-      <div class="limitations-block">
-        <h3 class="limitations-title">Limitations</h3>
-        <ul class="limitations-list" id="mc-limitations"></ul>
       </div>
     </section>
 
-    <!-- Section E: Footer -->
+    <!-- 7. Business Recommendations and Limitations -->
+    <section class="surface-card" aria-labelledby="insights-heading">
+      <div>
+        <span class="section-tag">7 · Business Recommendations &amp; Limitations</span>
+        <h2 class="section-heading" id="insights-heading">Actionable Insights, Validation Checks &amp; Dataset Limits</h2>
+        <p class="section-lead">Every insight below is calculated directly from the UCI cohort and untouched test-set evaluation—never hardcoded.</p>
+      </div>
+
+      <div class="insights-grid" id="insights-grid"></div>
+
+      <div class="two-col-notes">
+        <div class="limitations-block">
+          <h3 class="limitations-title">Validation &amp; Leakage Prevention Checks</h3>
+          <ul class="limitations-list" id="mc-validation"></ul>
+        </div>
+        <div class="limitations-block">
+          <h3 class="limitations-title">Dataset &amp; Methodological Limitations</h3>
+          <ul class="limitations-list" id="mc-limitations"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
     <footer class="site-footer">
       <p class="footer-disclaimer">Educational project on public 1999-2008 data. Not for clinical use.</p>
       <p class="footer-source">Source: <a href="https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008" target="_blank" rel="noopener noreferrer">UCI Diabetes 130-US Hospitals (CC BY 4.0)</a></p>

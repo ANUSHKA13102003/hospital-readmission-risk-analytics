@@ -2398,6 +2398,114 @@
         "relative_risk_vs_avg": 0.82
       }
     ],
+    "by_gender": [
+      {
+        "gender_group": "Female",
+        "encounters": 53454,
+        "encounter_share_pct": 53.8,
+        "readmissions_30d": 6128.0,
+        "share_of_total_readmissions_pct": 54.2,
+        "readmission_rate_pct": 11.46
+      },
+      {
+        "gender_group": "Male",
+        "encounters": 45886,
+        "encounter_share_pct": 46.2,
+        "readmissions_30d": 5186.0,
+        "share_of_total_readmissions_pct": 45.8,
+        "readmission_rate_pct": 11.3
+      }
+    ],
+    "top_risk_segments": [
+      {
+        "segment_rank": 1,
+        "prior_stays_tier": "4+ prior stays",
+        "discharge_group": "Discharged to Home",
+        "age_band": "Under 40",
+        "encounters": 352,
+        "readmissions_30d": 142.0,
+        "readmission_rate_pct": 40.34,
+        "lift_vs_baseline": 3.54,
+        "share_of_total_readmissions_pct": 1.26
+      },
+      {
+        "segment_rank": 2,
+        "prior_stays_tier": "4+ prior stays",
+        "discharge_group": "Discharged to Home",
+        "age_band": "40-49",
+        "encounters": 356,
+        "readmissions_30d": 124.0,
+        "readmission_rate_pct": 34.83,
+        "lift_vs_baseline": 3.06,
+        "share_of_total_readmissions_pct": 1.1
+      },
+      {
+        "segment_rank": 3,
+        "prior_stays_tier": "4+ prior stays",
+        "discharge_group": "Discharged to Home",
+        "age_band": "70-79",
+        "encounters": 304,
+        "readmissions_30d": 96.0,
+        "readmission_rate_pct": 31.58,
+        "lift_vs_baseline": 2.77,
+        "share_of_total_readmissions_pct": 0.85
+      },
+      {
+        "segment_rank": 4,
+        "prior_stays_tier": "2-3 prior stays",
+        "discharge_group": "Rehab / Inpatient Transfer",
+        "age_band": "70-79",
+        "encounters": 193,
+        "readmissions_30d": 60.0,
+        "readmission_rate_pct": 31.09,
+        "lift_vs_baseline": 2.73,
+        "share_of_total_readmissions_pct": 0.53
+      },
+      {
+        "segment_rank": 5,
+        "prior_stays_tier": "4+ prior stays",
+        "discharge_group": "Discharged to Home",
+        "age_band": "50-59",
+        "encounters": 377,
+        "readmissions_30d": 116.0,
+        "readmission_rate_pct": 30.77,
+        "lift_vs_baseline": 2.7,
+        "share_of_total_readmissions_pct": 1.03
+      },
+      {
+        "segment_rank": 6,
+        "prior_stays_tier": "4+ prior stays",
+        "discharge_group": "Home Health Service",
+        "age_band": "70-79",
+        "encounters": 164,
+        "readmissions_30d": 49.0,
+        "readmission_rate_pct": 29.88,
+        "lift_vs_baseline": 2.62,
+        "share_of_total_readmissions_pct": 0.43
+      },
+      {
+        "segment_rank": 7,
+        "prior_stays_tier": "4+ prior stays",
+        "discharge_group": "Skilled Nursing / ICF",
+        "age_band": "70-79",
+        "encounters": 180,
+        "readmissions_30d": 53.0,
+        "readmission_rate_pct": 29.44,
+        "lift_vs_baseline": 2.59,
+        "share_of_total_readmissions_pct": 0.47
+      },
+      {
+        "segment_rank": 8,
+        "prior_stays_tier": "4+ prior stays",
+        "discharge_group": "Discharged to Home",
+        "age_band": "60-69",
+        "encounters": 377,
+        "readmissions_30d": 105.0,
+        "readmission_rate_pct": 27.85,
+        "lift_vs_baseline": 2.45,
+        "share_of_total_readmissions_pct": 0.93
+      }
+    ],
     "by_admission_los": [
       {
         "admission_type_group": "Elective",
@@ -2485,12 +2593,104 @@
       }
     ]
   },
+  "calling_capacity": {
+    "note": "Computed strictly on untouched held-out test predictions (n = 19,802). The highest-risk group is a prioritization list for outreach, not a guaranteed list of patients who will be readmitted.",
+    "test_baseline_rate": 0.11191,
+    "tiers": [
+      {
+        "capacity_pct": 10,
+        "risk_cutoff": 0.1897,
+        "patients_selected_test": 1980,
+        "patients_selected_cohort": 9933,
+        "readmissions_captured_test": 507,
+        "readmissions_captured_cohort": 2544,
+        "recall": 0.2288,
+        "precision": 0.2561,
+        "prevalence_pct": 25.61,
+        "lift_vs_baseline": 2.29,
+        "estimated_outreach_cost_test": 445500,
+        "estimated_outreach_cost_cohort": 2234925
+      },
+      {
+        "capacity_pct": 20,
+        "risk_cutoff": 0.1508,
+        "patients_selected_test": 3960,
+        "patients_selected_cohort": 19867,
+        "readmissions_captured_test": 839,
+        "readmissions_captured_cohort": 4209,
+        "recall": 0.3786,
+        "precision": 0.2119,
+        "prevalence_pct": 21.19,
+        "lift_vs_baseline": 1.89,
+        "estimated_outreach_cost_test": 891000,
+        "estimated_outreach_cost_cohort": 4470075
+      },
+      {
+        "capacity_pct": 30,
+        "risk_cutoff": 0.13016,
+        "patients_selected_test": 5941,
+        "patients_selected_cohort": 29805,
+        "readmissions_captured_test": 1118,
+        "readmissions_captured_cohort": 5609,
+        "recall": 0.5045,
+        "precision": 0.1882,
+        "prevalence_pct": 18.82,
+        "lift_vs_baseline": 1.68,
+        "estimated_outreach_cost_test": 1336725,
+        "estimated_outreach_cost_cohort": 6706125
+      },
+      {
+        "capacity_pct": 40,
+        "risk_cutoff": 0.11522,
+        "patients_selected_test": 7921,
+        "patients_selected_cohort": 39738,
+        "readmissions_captured_test": 1349,
+        "readmissions_captured_cohort": 6768,
+        "recall": 0.6088,
+        "precision": 0.1703,
+        "prevalence_pct": 17.03,
+        "lift_vs_baseline": 1.52,
+        "estimated_outreach_cost_test": 1782225,
+        "estimated_outreach_cost_cohort": 8941050
+      }
+    ]
+  },
+  "business_insights": [
+    {
+      "title": "Prior inpatient history is the strongest triage signal",
+      "metric": "31.36% vs. 8.59% (3.65x)",
+      "what_data_shows": "Patients with 4+ prior inpatient visits in the past 12 months return within 30 days at 31.36%, compared with 8.59% for patients with zero prior stays (3.65x higher).",
+      "why_it_matters": "Just 3.6% of discharges fall into the 4+ prior-stay tier, yet they account for 9.8% of all 30-day readmissions\u2014making them the highest-yield starting point for nurse outreach.",
+      "recommendation": "Trigger automatic 24\u201348 hour care-manager calls and 7-day outpatient follow-up booking for every patient with 2+ prior inpatient stays before discharge."
+    },
+    {
+      "title": "Post-acute care transfers carry up to 2.2x home-discharge risk",
+      "metric": "20.85% Rehab \u00b7 14.68% SNF",
+      "what_data_shows": "Rehab/inpatient transfers (20.85%) and Skilled Nursing/ICF discharges (14.68%) return far more often than routine Home discharges (9.30%), generating 30.1% of all 30-day readmissions.",
+      "why_it_matters": "Medication reconciliation gaps and delayed clinical handoffs between hospitals and post-acute facilities drive preventable early returns.",
+      "recommendation": "Standardize warm handoff calls with receiving SNF/rehab nursing teams within 48 hours of transfer, confirming high-risk diabetes and cardiac medication orders."
+    },
+    {
+      "title": "Circulatory stays drive total volume while Diabetes leads in rate",
+      "metric": "30.7% of returns \u00b7 13.10% rate",
+      "what_data_shows": "Primary Diabetes admissions have the highest 30-day return rate (13.10%), while Circulatory admissions account for 30.7% of all 30-day readmissions (3,469 returns).",
+      "why_it_matters": "Focusing outreach solely on the highest-rate diagnosis misses the largest absolute volume of returning patients.",
+      "recommendation": "Use the model score across all diagnosis groups rather than filtering to one specialty, pairing glycemic follow-up with cardiac symptom checks."
+    },
+    {
+      "title": "Focusing calls on the top 20% captures 37.9% of readmissions",
+      "metric": "37.9% recall at 1.89x lift",
+      "what_data_shows": "On untouched held-out test patients, contacting the top 20% highest-risk discharges captures 37.9% of all 30-day readmissions (21.19% prevalence, 1.89x baseline); expanding to top 40% reaches 60.9% at 1.52x lift.",
+      "why_it_matters": "Staffing constraints limit how many patients nurses can call each week; risk-ranked queues roughly double readmission capture per 100 calls compared with unranked outreach.",
+      "recommendation": "Set weekly outreach targets by nurse capacity (Top 20% for lean teams, or up to the 11.5% cost-optimal cutoff when staffing allows) and treat the list as a prioritization queue, not a clinical guarantee."
+    }
+  ],
   "decision_curve": {
     "test_encounters": 19802,
     "test_readmissions": 2216,
     "cohort_scale_factor": 5.016816,
     "optimal_policy_exact": {
-      "is_no_call_policy": 0,
+      "is_no_call_policy": false,
       "threshold": 0.115,
       "calls_test": 7961,
       "call_share": 0.40203,
@@ -3317,7 +3517,7 @@
       "diag_1_group": "Circulatory",
       "admission_type_group": "Emergency",
       "insulin": "No",
-      "diabetesMed": 1
+      "diabetesMed": true
     },
     "options": {
       "age_band": [
@@ -3386,7 +3586,7 @@
           "diag_1_group": "Respiratory",
           "admission_type_group": "Emergency",
           "insulin": "No",
-          "diabetesMed": 1
+          "diabetesMed": true
         }
       },
       {
@@ -3406,7 +3606,7 @@
           "diag_1_group": "Circulatory",
           "admission_type_group": "Emergency",
           "insulin": "Steady",
-          "diabetesMed": 1
+          "diabetesMed": true
         }
       },
       {
@@ -3426,7 +3626,7 @@
           "diag_1_group": "Diabetes",
           "admission_type_group": "Emergency",
           "insulin": "Up",
-          "diabetesMed": 1
+          "diabetesMed": true
         }
       }
     ]

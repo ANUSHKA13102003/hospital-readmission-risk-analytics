@@ -771,6 +771,118 @@ input[type='range'].range-slider::-moz-range-thumb {
   color: var(--text-secondary);
 }
 
+.section-tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 15px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-accent);
+}
+
+.finance-breakdown-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-default);
+}
+
+.finance-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.finance-row strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.insight-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.insight-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.insight-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 21px;
+  color: var(--text-primary);
+}
+
+.insight-pill {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-accent);
+  background: var(--bg-accent-soft);
+  border: 1px solid var(--border-accent);
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+
+.insight-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--text-secondary);
+}
+
+.insight-rec {
+  margin: 4px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-default);
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--text-primary);
+}
+
+.two-col-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.selected-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--bg-accent-soft);
+  border: 1px solid var(--border-accent);
+  color: var(--text-accent);
+  font-size: 10px;
+  font-weight: 600;
+}
+
 /* Section E: Footer */
 .site-footer {
   display: flex;
@@ -837,7 +949,9 @@ input[type='range'].range-slider::-moz-range-thumb {
   .kpi-grid,
   .try-grid,
   .form-grid,
-  .impact-metrics-row {
+  .impact-metrics-row,
+  .insights-grid,
+  .two-col-notes {
     grid-template-columns: 1fr;
   }
   .surface-card,

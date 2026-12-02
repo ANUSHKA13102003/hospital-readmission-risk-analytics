@@ -15,16 +15,41 @@
   "model_comparison": [
     {
       "model": "Logistic Regression",
+      "selected": false,
       "val_roc_auc": 0.6606,
       "val_pr_auc": 0.2116,
-      "val_top20_precision": 0.2139
+      "val_threshold": 0.115,
+      "roc_auc": 0.6583,
+      "pr_auc": 0.2076,
+      "precision": 0.1757,
+      "recall": 0.523,
+      "f1_score": 0.263,
+      "recall_at_20": 0.3741,
+      "precision_at_20": 0.2093,
+      "brier_score": 0.0959
     },
     {
       "model": "HistGradientBoosting",
+      "selected": true,
       "val_roc_auc": 0.6703,
       "val_pr_auc": 0.2242,
-      "val_top20_precision": 0.2196
+      "val_threshold": 0.115,
+      "roc_auc": 0.6644,
+      "pr_auc": 0.2183,
+      "precision": 0.1703,
+      "recall": 0.6119,
+      "f1_score": 0.2665,
+      "recall_at_20": 0.3791,
+      "precision_at_20": 0.2121,
+      "brier_score": 0.095
     }
+  ],
+  "validation_checks": [
+    "Zero patient_nbr overlap across train (44,793 patients), validation (11,199 patients), and untouched test (13,998 patients).",
+    "Only discharge-time features are used (zero post-discharge or future-visit leakage).",
+    "Target is defined consistently as readmitted == \"<30\" after excluding hospice/expired discharges (IDs 11, 13, 14, 19, 20, 21).",
+    "Model selection (+0.01 PR-AUC rule) and decision threshold selection are locked on validation data before untouched test evaluation.",
+    "Subgroup metrics report sample sizes (n) across age bands and gender; similar ROC-AUC values do NOT prove clinical fairness."
   ],
   "headline_metrics": {
     "roc_auc": 0.6644,
@@ -180,7 +205,7 @@
     }
   ],
   "threshold_decision": {
-    "is_no_call_policy": 0,
+    "is_no_call_policy": false,
     "optimal_threshold": 0.115,
     "call_share": 0.40203,
     "caught_per_100_calls": 17.0,
@@ -193,9 +218,10 @@
     "default_05_net_savings_full_cohort": 162545
   },
   "limitations": [
-    "Historical 1999\u20132008 encounters across 130 US hospitals; care protocols and coding (ICD-9) have evolved.",
-    "Restricted to inpatient diabetic encounters lasting 1 to 14 days; does not generalize to all hospital admissions.",
-    "Lacks social determinants of health, outpatient pharmacy fill adherence, and post-discharge vitals.",
-    "Financial figures rely on adjustable cost and intervention-effectiveness assumptions\u2014educational only, not for clinical use."
+    "Historical UCI dataset from 1999\u20132008 across 130 US hospitals; clinical workflows and ICD-9 coding have since evolved.",
+    "Restricted to diabetic inpatient encounters lasting 1\u201314 days; does not generalize to all hospital admissions.",
+    "Observational retrospective data cannot establish intervention causality\u2014scenario savings rely on adjustable assumptions.",
+    "Similar ROC-AUC across age or gender groups does not prove clinical fairness; subgroup disparities require clinical audit.",
+    "Educational analytics project only\u2014not validated or approved for clinical decision-making."
   ]
 }
