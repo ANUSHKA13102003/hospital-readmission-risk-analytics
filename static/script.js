@@ -3,20 +3,31 @@
   let metricsData = null;
   let activeState = {};
   let calibrationChart = null;
+  let capacityChart = null;
   let predSeq = 0;
 
   const fmtInt = (n) => Number(n).toLocaleString('en-US');
   const fmtCurrency = (n) => {
-    const sign = n < 0 ? '-' : '';
-    const abs = Math.abs(Math.round(n));
+    const rounded = Math.round(n);
+    const sign = rounded < 0 ? '-' : '';
+    const abs = Math.abs(rounded);
     return `${sign}$${abs.toLocaleString('en-US')}`;
   };
   const fmtCompactCurrency = (n) => {
     const abs = Math.abs(n);
-    const sign = n < 0 ? '-' : '';
-    if (abs >= 1e6) return `${sign}$${(abs / 1e6).toFixed(2)}M`;
-    if (abs >= 1e3) return `${sign}$${Math.round(abs / 1e3)}k`;
-    return `${sign}$${Math.round(abs)}`;
+    if (abs >= 1e6) {
+      const scaled = (abs / 1e6).toFixed(2);
+      const sign = n < 0 && Number(scaled) > 0 ? '-' : '';
+      return `${sign}$${scaled}M`;
+    }
+    if (abs >= 1e3) {
+      const scaled = Math.round(abs / 1e3);
+      const sign = n < 0 && scaled > 0 ? '-' : '';
+      return `${sign}$${scaled}k`;
+    }
+    const rounded = Math.round(n);
+    const sign = rounded < 0 ? '-' : '';
+    return `${sign}$${Math.abs(rounded)}`;
   };
 
   function tealScale(ratePct) {
@@ -333,27 +344,49 @@
 
       const callsCohort = Math.round(pt.calls_test * scale);
       const caughtCohort = Math.round(pt.readmissions_caught_test * scale);
-      const preventedTest = pt.readmissions_caught_test * preventShare;
-      const netTest = preventedTest * readmCost - pt.calls_test * callCost;
-      const netCohort = Math.round(netTest * scale);
+      const callingCostCohort = callsCohort * callCost;
+      const avoidedReadmCohort = caughtCohort * preventShare;
+      const avoidedCostCohort = avoidedReadmCohort * readmCost;
+      const netCohort = Math.round(avoidedCostCohort - callingCostCohort);
+      const netTest = pt.readmissions_caught_test * preventShare * readmCost - pt.calls_test * callCost;
+      const grossExposureCohort = caughtCohort * readmCost;
+      const breakEvenPct = grossExposureCohort > 0 ? (100 * callingCostCohort) / grossExposureCohort : null;
 
       const td = metricsData.threshold_decision;
       const caught05Test = (td.default_05_calls_test * td.default_05_caught_per_100_calls) / 100;
       const net05Cohort = Math.round((caught05Test * preventShare * readmCost - td.default_05_calls_test * callCost) * scale);
 
-      document.getElementById('calc-caught').textContent = fmtInt(caughtCohort);
-      document.getElementById('calc-caught-sub').textContent =
-        `${pt.caught_per_100_calls.toFixed(1)} caught per 100 calls (${(pt.recall * 100).toFixed(1)}% of all returns)`;
-
       document.getElementById('calc-net-savings').textContent = fmtCurrency(netCohort);
       document.getElementById('calc-net-sub').textContent =
-        `Across ${fmtInt(summaryData.kpis.encounters_analyzed)} cohort (${fmtCompactCurrency(netTest)} on 20% test set; ${fmtInt(callsCohort)} calls)`;
+        `Across ${fmtInt(summaryData.kpis.encounters_analyzed)} cohort (${fmtCompactCurrency(netTest)} on 20% test set)`;
+
+      document.getElementById('calc-breakeven').textContent =
+        breakEvenPct !== null ? `${breakEvenPct.toFixed(1)}%` : '—';
+      document.getElementById('calc-breakeven-sub').textContent =
+        breakEvenPct !== null && preventShare * 100 >= breakEvenPct
+          ? `Below your ${Math.round(preventShare * 100)}% assumption (positive net scenario)`
+          : `Above your ${Math.round(preventShare * 100)}% assumption (net negative scenario)`;
+
+      document.getElementById('calc-contacted').textContent = fmtInt(callsCohort);
+      document.getElementById('calc-calling-cost').textContent = fmtCurrency(callingCostCohort);
+      document.getElementById('calc-caught').textContent =
+        `${fmtInt(caughtCohort)} (${pt.caught_per_100_calls.toFixed(1)} / 100 calls)`;
+      document.getElementById('calc-avoided-count').textContent = `${Math.round(avoidedReadmCohort).toLocaleString('en-US')} stays`;
+      document.getElementById('calc-avoided-cost').textContent = fmtCurrency(avoidedCostCohort);
 
       const diffVs05 = netCohort - net05Cohort;
-      document.getElementById('calc-footnote').textContent =
-        diffVs05 >= 0
-          ? `Why not threshold 0.50? At 0.50, only 0.28% of discharges get called (${fmtCurrency(net05Cohort)} net), leaving ${fmtCompactCurrency(diffVs05)} on the table under these assumptions.`
-          : `At this call capacity, outreach cost exceeds avoided readmission value under current assumptions—reduce capacity or call cost to restore positive net savings.`;
+      const callShare05Pct = ((100 * td.default_05_calls_test) / curve.test_encounters).toFixed(2);
+      const footnoteEl = document.getElementById('calc-footnote');
+      if (netCohort < 0) {
+        footnoteEl.textContent =
+          `At this call capacity, estimated outreach cost exceeds avoided readmission cost (${fmtCurrency(netCohort)} net)—reduce capacity, lower call cost, or require higher preventability to break even.`;
+      } else if (diffVs05 >= 0) {
+        footnoteEl.textContent =
+          `Scenario comparison vs. naive 0.50 cutoff: at 0.50, only ${callShare05Pct}% of discharges get called (${fmtCurrency(net05Cohort)} net), leaving ${fmtCompactCurrency(diffVs05)} on the table under these assumptions.`;
+      } else {
+        footnoteEl.textContent =
+          `Net positive (${fmtCurrency(netCohort)}), though ${fmtCompactCurrency(Math.abs(diffVs05))} below the naive 0.50 cutoff (${fmtCurrency(net05Cohort)} net) under these assumptions.`;
+      }
     };
 
     for (const s of [rSlider, cSlider, pSlider]) {
@@ -364,6 +397,154 @@
       recalc();
     });
     recalc();
+  }
+
+  function renderTopSegments() {
+    const tbody = document.getElementById('top-segments-tbody');
+    if (!tbody || !summaryData.cohorts.top_risk_segments) return;
+    tbody.innerHTML = '';
+    for (const seg of summaryData.cohorts.top_risk_segments) {
+      const tr = document.createElement('tr');
+      const vals = [
+        `#${seg.segment_rank}`,
+        seg.prior_stays_tier,
+        seg.discharge_group,
+        seg.age_band.replace('-', '–'),
+        fmtInt(seg.encounters),
+        `${seg.readmission_rate_pct.toFixed(1)}%`,
+        `${seg.lift_vs_baseline.toFixed(2)}x`,
+        `${seg.share_of_total_readmissions_pct.toFixed(2)}%`,
+      ];
+      vals.forEach((txt) => {
+        const td = document.createElement('td');
+        td.textContent = txt;
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    }
+  }
+
+  function renderCallingCapacity() {
+    const capData = summaryData.calling_capacity;
+    if (!capData) return;
+    const noteEl = document.getElementById('capacity-note');
+    if (noteEl && capData.note) noteEl.textContent = capData.note;
+
+    const tbody = document.getElementById('capacity-tbody');
+    if (tbody) {
+      tbody.innerHTML = '';
+      for (const tier of capData.tiers) {
+        const tr = document.createElement('tr');
+        const vals = [
+          `Top ${tier.capacity_pct}%`,
+          fmtInt(tier.patients_selected_test),
+          fmtInt(tier.readmissions_captured_test),
+          `${(tier.recall * 100).toFixed(1)}%`,
+          `${tier.prevalence_pct.toFixed(1)}%`,
+          `${tier.lift_vs_baseline.toFixed(2)}x`,
+          fmtCurrency(tier.estimated_outreach_cost_test),
+        ];
+        vals.forEach((txt) => {
+          const td = document.createElement('td');
+          td.textContent = txt;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      }
+    }
+
+    const ctx = document.getElementById('capacity-canvas');
+    if (ctx && window.Chart) {
+      if (capacityChart) capacityChart.destroy();
+      const labels = capData.tiers.map((t) => `Top ${t.capacity_pct}%`);
+      const recallVals = capData.tiers.map((t) => +(t.recall * 100).toFixed(1));
+      const liftVals = capData.tiers.map((t) => t.lift_vs_baseline);
+
+      capacityChart = new window.Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Readmissions Captured (Recall %)',
+              data: recallVals,
+              backgroundColor: 'rgba(15, 118, 110, 0.82)',
+              borderRadius: 6,
+              yAxisID: 'y',
+            },
+            {
+              label: 'Lift vs. Baseline (x)',
+              data: liftVals,
+              type: 'line',
+              borderColor: '#0f172a',
+              backgroundColor: '#0f172a',
+              borderWidth: 2,
+              pointRadius: 4,
+              yAxisID: 'y1',
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { family: 'Inter', size: 11 } } },
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 70,
+              title: { display: true, text: 'Recall (%)', color: '#475569', font: { family: 'Inter', size: 11 } },
+              ticks: { callback: (v) => `${v}%`, color: '#64748b', font: { family: 'Inter', size: 10 } },
+              grid: { color: '#f1f5f9' },
+            },
+            y1: {
+              beginAtZero: true,
+              max: 2.8,
+              position: 'right',
+              title: { display: true, text: 'Lift (x)', color: '#0f172a', font: { family: 'Inter', size: 11 } },
+              ticks: { callback: (v) => `${v}x`, color: '#64748b', font: { family: 'Inter', size: 10 } },
+              grid: { drawOnChartArea: false },
+            },
+          },
+        },
+      });
+    }
+  }
+
+  function renderBusinessInsights() {
+    const grid = document.getElementById('insights-grid');
+    if (!grid || !summaryData.business_insights) return;
+    grid.innerHTML = '';
+    for (const item of summaryData.business_insights) {
+      const card = document.createElement('article');
+      card.className = 'insight-card';
+
+      const head = document.createElement('div');
+      head.className = 'insight-head';
+      const h3 = document.createElement('h3');
+      h3.className = 'insight-title';
+      h3.textContent = item.title;
+      const pill = document.createElement('span');
+      pill.className = 'insight-pill';
+      pill.textContent = item.metric;
+      head.appendChild(h3);
+      head.appendChild(pill);
+
+      const p1 = document.createElement('p');
+      p1.className = 'insight-text';
+      p1.textContent = `${item.what_data_shows} ${item.why_it_matters}`;
+
+      const p2 = document.createElement('p');
+      p2.className = 'insight-rec';
+      p2.innerHTML = `<strong>Recommendation:</strong> `;
+      p2.appendChild(document.createTextNode(item.recommendation));
+
+      card.appendChild(head);
+      card.appendChild(p1);
+      card.appendChild(p2);
+      grid.appendChild(card);
+    }
   }
 
   function renderModelCard() {
@@ -394,6 +575,52 @@
 
     document.getElementById('mc-brier-note').textContent =
       `Brier score: ${hm.brier_score.toFixed(4)} · Predicted deciles track observed rates closely across risk tiers.`;
+
+    // Side-by-side held-out test Model Comparison table
+    const cmpBody = document.getElementById('model-compare-tbody');
+    if (cmpBody && metricsData.model_comparison) {
+      cmpBody.innerHTML = '';
+      for (const m of metricsData.model_comparison) {
+        const tr = document.createElement('tr');
+        const nameTd = document.createElement('td');
+        nameTd.textContent = m.model;
+        if (m.selected) {
+          const badge = document.createElement('span');
+          badge.className = 'selected-badge';
+          badge.textContent = 'Selected';
+          nameTd.appendChild(badge);
+        }
+        tr.appendChild(nameTd);
+
+        const cols = [
+          m.roc_auc.toFixed(4),
+          m.pr_auc.toFixed(4),
+          `${(m.precision * 100).toFixed(1)}%`,
+          `${(m.recall * 100).toFixed(1)}%`,
+          m.f1_score.toFixed(4),
+          `${(m.recall_at_20 * 100).toFixed(1)}%`,
+          `${(m.precision_at_20 * 100).toFixed(1)}%`,
+          m.brier_score.toFixed(4),
+        ];
+        cols.forEach((txt) => {
+          const tdEl = document.createElement('td');
+          tdEl.textContent = txt;
+          tr.appendChild(tdEl);
+        });
+        cmpBody.appendChild(tr);
+      }
+    }
+
+    // Validation checks
+    const valUl = document.getElementById('mc-validation');
+    if (valUl && metricsData.validation_checks) {
+      valUl.innerHTML = '';
+      for (const chk of metricsData.validation_checks) {
+        const li = document.createElement('li');
+        li.textContent = chk;
+        valUl.appendChild(li);
+      }
+    }
 
     // Subgroup fairness table
     const tbody = document.getElementById('fairness-tbody');
@@ -510,9 +737,12 @@
       renderHeaderKpis();
       populateDiagnosisFilter();
       renderHeatmap('All Diagnoses');
+      renderTopSegments();
+      renderCallingCapacity();
       setupSimulator();
       setupCalculator();
       renderModelCard();
+      renderBusinessInsights();
       await runPrediction();
     } catch (_err) {
       document.getElementById('kpi-rate-note').textContent = 'Failed to load dashboard data.';
